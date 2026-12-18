@@ -3,37 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PMC FOR IIT-JEE | Online JEE Main Test Series (+1 &amp; +2)</title>
+  <title>PMC FOR IIT-JEE | Online CBT Test Series (Class 11 & Class 12)</title>
   <style>
     :root {
-      --bg-page: #e8f5e9;
-      --bg-card: #ffffff;
-      --bg-soft: #f1f8f2;
-      --border: #b7d8be;
-      --text-main: #0f172a;
-      --text-muted: #334155;
-      --accent: #15803d;
-      --accent-dark: #166534;
-      --plus1: #1d4ed8;
-      --plus1-bg: #eff6ff;
-      --plus1-border: #bfdbfe;
-      --plus2: #047857;
-      --plus2-bg: #ecfdf5;
-      --plus2-border: #a7f3d0;
-      --danger: #b91c1c;
+      --primary: #0f294a;
+      --primary-light: #1e467a;
+      --accent: #e67e22;
+      --accent-hover: #d35400;
+      --c11: #1d4ed8;
+      --c11-bg: #eff6ff;
+      --c11-border: #bfdbfe;
+      --c12: #0f766e;
+      --c12-bg: #f0fdfa;
+      --c12-border: #99f6e4;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #eab308;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
     header {
-      background: #c8e6c9;
-      border-bottom: 2px solid #81c784;
-      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, #163b69 100%);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -47,129 +45,180 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #000000;
-      letter-spacing: 0.4px;
+    .brand h1 { font-size: 1.35rem; letter-spacing: 0.4px; font-weight: 800; }
+    .brand p { font-size: 0.82rem; color: #cbd5e1; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .contact-pill {
+      background: rgba(255,255,255,0.12);
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #f8fafc;
+      text-decoration: none;
     }
-    .brand p {
-      margin: 2px 0 0;
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
       font-size: 0.88rem;
-      color: #111827;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .contact-bar {
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-c11 { background: var(--c11); color: #fff; }
+    .btn-c11:hover { background: #1e40af; }
+    .btn-c12 { background: var(--c12); color: #fff; }
+    .btn-c12:hover { background: #115e59; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 16px 40px; }
+    .hidden { display: none !important; }
+
+    /* Auth Section */
+    .auth-wrapper { max-width: 460px; margin: 36px auto; }
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+    .subtext { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .input-row { display: flex; gap: 6px; }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15,41,74,0.1); }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .alert-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    /* Dashboard Top Banner & Tabs */
+    .welcome-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .badge-pill {
-      background: #ffffff;
-      border: 1px solid #81c784;
-      color: #000000;
-      padding: 6px 12px;
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      text-decoration: none;
     }
-    .container {
-      max-width: 1240px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      margin-bottom: 20px;
-    }
+    .badge-c11 { background: var(--c11-bg); color: var(--c11); border: 1px solid var(--c11-border); }
+    .badge-c12 { background: var(--c12-bg); color: var(--c12); border: 1px solid var(--c12-border); }
+    .badge-locked { background: #fee2e2; color: #b91c1c; }
+    .badge-live { background: #dcfce7; color: #15803d; }
+    .badge-attempted { background: #e0e7ff; color: #3730a3; }
+
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 18px;
     }
-    .nav-btn {
-      background: #ffffff;
-      border: 1.5px solid #81c784;
-      color: #000000;
+    .nav-tab {
+      background: #fff;
+      border: 1px solid var(--border);
       padding: 9px 15px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .nav-btn.active {
-      background: #15803d;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-    .hidden { display: none !important; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
       border-radius: 9px;
-      padding: 9px 15px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.88rem;
+      color: #475569;
       cursor: pointer;
-      text-decoration: none;
     }
-    .btn-primary { background: #15803d; color: #ffffff; }
-    .btn-blue { background: #1d4ed8; color: #ffffff; }
-    .btn-emerald { background: #047857; color: #ffffff; }
-    .btn-danger { background: #dc2626; color: #ffffff; }
-    .btn-outline { background: #ffffff; color: #0f172a; border: 1.5px solid #94a3b8; }
-    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .grid-2 {
+    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Strictly Separated Two-Column Class 11 & Class 12 Layouts */
+    .split-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 18px;
     }
+    .split-grid.single-col {
+      grid-template-columns: 1fr;
+    }
     @media (max-width: 860px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
     }
-    .col-plus1 {
-      background: var(--plus1-bg);
-      border: 1.5px solid var(--plus1-border);
+    .batch-box {
       border-radius: 12px;
       padding: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
     }
-    .col-plus2 {
-      background: var(--plus2-bg);
-      border: 1.5px solid var(--plus2-border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .col-header {
+    .batch-box.c11-box { border-top: 4px solid var(--c11); }
+    .batch-box.c12-box { border-top: 4px solid var(--c12); }
+    .batch-header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-bottom: 10px;
       margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid var(--border);
     }
-    .col-header h3 {
-      margin: 0;
-      font-size: 1.06rem;
-      color: #000000;
-    }
+    .batch-header h3 { font-size: 1.05rem; font-weight: 700; }
+    .c11-title { color: var(--c11); }
+    .c12-title { color: var(--c12); }
+
     .test-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
       padding: 12px 14px;
       margin-bottom: 10px;
       display: flex;
@@ -177,84 +226,82 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      background: #fcfdff;
     }
-    .test-meta { font-size: 0.82rem; color: #475569; margin-top: 3px; }
-    .status-chip {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
+    .test-meta h4 { font-size: 0.94rem; color: #0f172a; margin-bottom: 3px; }
+    .test-meta p { font-size: 0.8rem; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+
+    /* CBT Exam Screen */
+    .cbt-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .timer-box {
+      background: #fff;
+      color: var(--danger);
       font-weight: 800;
-    }
-    .status-open { background: #dcfce7; color: #166534; }
-    .status-locked { background: #fee2e2; color: #991b1b; }
-    .status-attempted { background: #dbeafe; color: #1e40af; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
-    .form-control {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1.5px solid #94a3b8;
+      font-size: 1.1rem;
+      padding: 6px 14px;
       border-radius: 8px;
-      font-size: 0.94rem;
-      background: #ffffff;
     }
-    .pw-wrap { position: relative; display: flex; align-items: center; }
-    .pw-wrap input { padding-right: 42px; }
-    .pw-eye {
-      position: absolute;
-      right: 8px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.05rem;
-      padding: 4px;
+    .cbt-body {
+      display: grid;
+      grid-template-columns: 2.3fr 1fr;
+      gap: 16px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      background: #ffffff;
+    @media (max-width: 820px) {
+      .cbt-body { grid-template-columns: 1fr; }
     }
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      text-align: left;
-    }
-    th { background: #f1f5f9; font-weight: 800; }
-    .cbt-option {
+    .option-btn {
       display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 9px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      border-radius: 8px;
+      background: #fff;
       cursor: pointer;
-      background: #ffffff;
-      font-weight: 600;
+      font-size: 0.92rem;
     }
-    .cbt-option.selected {
-      border-color: #15803d;
-      background: #dcfce7;
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
     }
     .palette-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 7px;
+      margin-top: 10px;
     }
     .pal-btn {
-      padding: 7px 0;
-      border-radius: 7px;
-      border: 1px solid #94a3b8;
+      padding: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
       font-weight: 700;
       cursor: pointer;
-      background: #ffffff;
     }
-    .pal-ans { background: #22c55e; color: #ffffff; border-color: #16a34a; }
-    .pal-mark { background: #facc15; color: #000000; border-color: #eab308; }
-    .pal-curr { outline: 2.5px solid #0f172a; }
+    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.marked { background: var(--warning); color: #000; border-color: var(--warning); }
+    .pal-btn.current { outline: 2.5px solid var(--primary); }
+
     @media print {
-      header, .nav-tabs, .no-print { display: none !important; }
-      body { background: #ffffff; }
+      header, .nav-tabs, .welcome-bar, .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
 </head>
@@ -263,899 +310,1172 @@
     <div class="header-inner">
       <div class="brand">
         <h1>PMC FOR IIT-JEE</h1>
-        <p>Paras Mathematics Classes, Sirsa • JEE Main Online Test Series (+1 &amp; +2 • NTA CBT Pattern)</p>
+        <p>Paras Mathematics Classes, Sirsa • JEE Main Online Test Series (Class 11 &amp; Class 12 • NTA CBT Pattern)</p>
       </div>
-      <div class="contact-bar">
-        <span id="userBadge" class="badge-pill hidden"></span>
-        <button id="logoutBtn" class="btn btn-danger btn-sm hidden" onclick="logout()">Logout</button>
-        <a class="badge-pill" href="tel:9992223430">📞 Call: 9992223430</a>
-        <span class="badge-pill">💬 WhatsApp: 9992223430</span>
+      <div class="header-actions">
+        <a class="contact-pill" href="tel:9992223430">Call: 9992223430</a>
+        <a class="contact-pill" href="https://wa.me/919992223430" target="_blank" rel="noopener">WhatsApp: 9992223430</a>
+        <button id="headerLogoutBtn" class="btn btn-danger btn-sm hidden" type="button" onclick="logoutSession()">Logout</button>
       </div>
     </div>
   </header>
 
   <div class="container">
     <!-- LOGIN VIEW -->
-    <div id="loginView" class="card" style="max-width: 480px; margin: 28px auto;">
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <button id="tabStudentLogin" class="nav-btn active" style="flex:1;" onclick="switchLoginRole('student')">Student Login</button>
-        <button id="tabAdminLogin" class="nav-btn" style="flex:1;" onclick="switchLoginRole('admin')">Admin Login</button>
+    <div id="authSection" class="auth-wrapper">
+      <div class="auth-switch">
+        <button id="tabStudentLogin" class="auth-tab active" type="button" onclick="switchAuthTab('student')">Student Login</button>
+        <button id="tabAdminLogin" class="auth-tab" type="button" onclick="switchAuthTab('admin')">Admin Login</button>
       </div>
-      <h2 id="loginHeading" style="margin:0 0 6px; font-size:1.25rem;">Student Credential Login</h2>
-      <p id="loginSubtext" style="margin:0 0 14px; font-size:0.86rem; color:#334155;">
-        Strict Credential Login • Zero Pre-Added Students. Enter the Student ID &amp; Password issued by Admin.
-      </p>
-      <div class="form-group">
-        <label id="loginIdLabel" for="loginIdInput">Student ID</label>
-        <input id="loginIdInput" class="form-control" type="text" placeholder="e.g., PMC11-101 or PMC12-201" />
+
+      <div id="authAlert" class="alert hidden"></div>
+
+      <!-- Student Login Form -->
+      <div id="studentLoginCard" class="card">
+        <h2>Student Credential Login</h2>
+        <p class="subtext">Strict Batch &amp; Credential Login • Enter the Student ID &amp; Password issued by Admin.</p>
+        <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+          <div class="form-group">
+            <label for="studentIdInput">Student ID</label>
+            <input id="studentIdInput" type="text" placeholder="Enter issued Student ID" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="studentPassInput">Password</label>
+            <div class="input-row">
+              <input id="studentPassInput" type="password" placeholder="Enter Password" autocomplete="current-password" required />
+              <button class="btn btn-outline btn-sm" type="button" onclick="togglePassVisibility('studentPassInput', this)">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" type="submit">Sign In to PMC FOR IIT-JEE</button>
+        </form>
+        <p class="subtext" style="margin-top:12px;margin-bottom:0;">Need credentials? Contact Paras Mathematics Classes, Sirsa at <strong>9992223430</strong>.</p>
       </div>
-      <div class="form-group">
-        <label for="loginPwInput">Password</label>
-        <div class="pw-wrap">
-          <input id="loginPwInput" class="form-control" type="password" placeholder="Enter password" />
-          <button type="button" class="pw-eye" title="Show/Hide Password" onclick="togglePw('loginPwInput', this)">👁️</button>
-        </div>
+
+      <!-- Admin Login Form (Default password strictly hidden from UI) -->
+      <div id="adminLoginCard" class="card hidden">
+        <h2>Admin Panel Login</h2>
+        <p class="subtext">Manage Class 11 &amp; Class 12 student credentials, lock/launch tests, and monitor batch leaderboards.</p>
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="adminPassInput">Admin Password</label>
+            <div class="input-row">
+              <input id="adminPassInput" type="password" placeholder="Enter Admin Password" autocomplete="current-password" required />
+              <button class="btn btn-outline btn-sm" type="button" onclick="togglePassVisibility('adminPassInput', this)">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-accent" style="width:100%;" type="submit">Login as Admin</button>
+        </form>
       </div>
-      <div id="loginError" style="color:#b91c1c; font-weight:700; font-size:0.86rem; margin-bottom:10px;" class="hidden"></div>
-      <button class="btn btn-primary" style="width:100%;" onclick="handleLogin()">Sign In to PMC FOR IIT-JEE</button>
-      <p style="margin:12px 0 0; font-size:0.82rem; color:#334155; text-align:center;">
-        Need credentials? Contact Paras Mathematics Classes, Sirsa at <strong>9992223430</strong>.
-      </p>
     </div>
 
-    <!-- MAIN APP VIEW -->
-    <div id="appView" class="hidden">
-      <div class="card" style="padding:14px 18px; background:#f1f8f2;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="font-size:0.88rem; font-weight:700;">
-            NTA JEE Main Pattern: <strong>25 Questions • 100 Marks (+4 Correct, -1 Wrong, 0 Unattempted) • 60 Mins CBT</strong>
+    <!-- MAIN APP PORTAL -->
+    <div id="portalSection" class="hidden">
+      <div class="welcome-bar">
+        <div>
+          <strong id="welcomeName" style="font-size:1.05rem;color:var(--primary);">Welcome</strong>
+          <span id="welcomeBatchBadge" class="badge badge-c11" style="margin-left:8px;">Class 11</span>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
+            NTA JEE Main Pattern: 25 Questions • 100 Marks (+4 Correct, -1 Wrong, 0 Unattempted) • 60 Mins CBT
           </div>
-          <div id="batchBanner" class="status-chip status-open"></div>
+        </div>
+        <div>
+          <span class="badge badge-live">Session Active</span>
         </div>
       </div>
 
-      <div class="nav-tabs" id="mainNavTabs">
-        <button class="nav-btn active" data-tab="topicTab" onclick="showTab('topicTab')">Topic-Wise Tests</button>
-        <button class="nav-btn" data-tab="fullTab" onclick="showTab('fullTab')">Combined Full Tests</button>
-        <button class="nav-btn" data-tab="scheduleTab" onclick="showTab('scheduleTab')">Schedule (25 Dec – 15 Jan)</button>
-        <button class="nav-btn" data-tab="leaderboardTab" onclick="showTab('leaderboardTab')">🏆 Leaderboard</button>
-        <button class="nav-btn" data-tab="scorecardTab" onclick="showTab('scorecardTab')">Scorecard &amp; Analysis</button>
-        <button id="adminNavBtn" class="nav-btn hidden" data-tab="adminTab" onclick="showTab('adminTab')">Admin Panel</button>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="topicTests" onclick="switchPortalTab('topicTests', this)">Topic-Wise Tests</button>
+        <button class="nav-tab" data-tab="fullTests" onclick="switchPortalTab('fullTests', this)">Combined Full Tests</button>
+        <button class="nav-tab" data-tab="schedule" onclick="switchPortalTab('schedule', this)">Schedule (25 Dec – 15 Jan)</button>
+        <button id="leaderboardTabBtn" class="nav-tab" data-tab="leaderboard" onclick="switchPortalTab('leaderboard', this)">Leaderboard (Class 11 &amp; Class 12)</button>
+        <button class="nav-tab" data-tab="scorecard" onclick="switchPortalTab('scorecard', this)">Scorecard &amp; Analysis</button>
+        <button id="adminNavTab" class="nav-tab hidden" data-tab="adminPanel" onclick="switchPortalTab('adminPanel', this)">Admin Panel</button>
       </div>
 
-      <!-- TOPIC-WISE TESTS TAB -->
-      <div id="topicTab" class="tab-panel card">
-        <h2 style="margin-top:0;">Topic-Wise JEE Main Tests (25 Qs • 100 Marks • +4 / -1)</h2>
-        <div id="topicGrid" class="grid-2">
-          <div id="topicPlus1Col" class="col-plus1">
-            <div class="col-header">
-              <h3>📘 Plus One (+1 / Class 11th)</h3>
-              <span class="status-chip status-attempted">Class XI</span>
-            </div>
-            <div id="topicPlus1List"></div>
-          </div>
-          <div id="topicPlus2Col" class="col-plus2">
-            <div class="col-header">
-              <h3>📗 Plus Two (+2 / Class 12th)</h3>
-              <span class="status-chip status-open">Class XII</span>
-            </div>
-            <div id="topicPlus2List"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- COMBINED FULL TESTS TAB -->
-      <div id="fullTab" class="tab-panel card hidden">
-        <h2 style="margin-top:0;">Combined JEE Main Full-Syllabus Mock Tests (25 Qs • 100 Marks • +4 / -1)</h2>
-        <div id="fullGrid" class="grid-2">
-          <div id="fullPlus1Col" class="col-plus1">
-            <div class="col-header">
-              <h3>📘 Plus One (+1 / Class 11th) Full Tests</h3>
-              <span class="status-chip status-attempted">5 Full +1 Mocks</span>
-            </div>
-            <div id="fullPlus1List"></div>
-          </div>
-          <div id="fullPlus2Col" class="col-plus2">
-            <div class="col-header">
-              <h3>📗 Plus Two (+2 / Class 12th) Full Tests</h3>
-              <span class="status-chip status-open">Full +1 &amp; +2 Mocks</span>
-            </div>
-            <div id="fullPlus2List"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCHEDULE TAB -->
-      <div id="scheduleTab" class="tab-panel card hidden">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
-          <h2 style="margin:0;">JEE Main Test Series Schedule (25 Dec 2026 – 15 Jan 2027)</h2>
-          <div class="no-print" style="display:flex; gap:8px;">
-            <button class="btn btn-primary btn-sm" onclick="window.print()">⬇️ Download / Print Schedule PDF</button>
-          </div>
-        </div>
-        <div id="scheduleGrid" class="grid-2">
-          <div id="schedPlus1Col" class="col-plus1">
-            <div class="col-header">
-              <h3>📘 Plus One (+1 / Class 11th) Schedule</h3>
-              <span class="status-chip status-attempted">+1 Batch</span>
-            </div>
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Test Title &amp; Syllabus</th><th>Status</th></tr>
-              </thead>
-              <tbody id="schedPlus1Body"></tbody>
-            </table>
-          </div>
-          <div id="schedPlus2Col" class="col-plus2">
-            <div class="col-header">
-              <h3>📗 Plus Two (+2 / Class 12th) Schedule</h3>
-              <span class="status-chip status-open">+2 Batch</span>
-            </div>
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Test Title &amp; Syllabus</th><th>Status</th></tr>
-              </thead>
-              <tbody id="schedPlus2Body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- LEADERBOARD TAB -->
-      <div id="leaderboardTab" class="tab-panel card hidden">
-        <div style="margin-bottom:14px;">
-          <h2 style="margin:0;">🏆 JEE Main Batch-Wise Leaderboard</h2>
-          <p style="margin:3px 0 0; font-size:0.86rem; color:#334155;">Plus One (+1) students see +1 rankings; Plus Two (+2) students see +2 rankings.</p>
-        </div>
-        <div id="lbGrid" class="grid-2">
-          <div id="lbPlus1Col" class="col-plus1">
-            <div class="col-header">
-              <h3>📘 Plus One (+1 / Class 11th) Leaderboard</h3>
-              <span id="lbPlus1Count" class="status-chip status-attempted">0 Ranked</span>
-            </div>
-            <table>
-              <thead><tr><th>Rank</th><th>Student</th><th>Net Score</th><th>Accuracy</th><th>Tests</th></tr></thead>
-              <tbody id="lbPlus1Body"></tbody>
-            </table>
-          </div>
-          <div id="lbPlus2Col" class="col-plus2">
-            <div class="col-header">
-              <h3>📗 Plus Two (+2 / Class 12th) Leaderboard</h3>
-              <span id="lbPlus2Count" class="status-chip status-open">0 Ranked</span>
-            </div>
-            <table>
-              <thead><tr><th>Rank</th><th>Student</th><th>Net Score</th><th>Accuracy</th><th>Tests</th></tr></thead>
-              <tbody id="lbPlus2Body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCORECARD & ANALYSIS TAB -->
-      <div id="scorecardTab" class="tab-panel card hidden">
-        <h2 style="margin-top:0;">Student Scorecard &amp; Attempt Analysis</h2>
-        <div id="scorecardContent"></div>
-      </div>
-
-      <!-- ADMIN PANEL TAB -->
-      <div id="adminTab" class="tab-panel hidden">
-        <!-- SECTION 1: ADD STUDENT & CREDENTIALS ONLY (NO TEST CONTROLS HERE) -->
+      <!-- TAB 1: TOPIC-WISE TESTS -->
+      <div id="tab-topicTests" class="portal-tab">
         <div class="card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-            <div>
-              <h2 style="margin:0;">Add Student &amp; Credential</h2>
-              <p style="margin:4px 0 0; font-size:0.88rem; color:#334155;">
-                Create student credentials strictly by batch (+1 Class 11th or +2 Class 12th). Plus One (+1) IDs see only +1 tests; Plus Two (+2) IDs see only +2 tests.
-              </p>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="toggleChangeAdminPw()">🔑 Change Admin Password</button>
-          </div>
-
-          <div id="changeAdminPwBox" class="hidden" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end;">
-              <div style="flex:1; min-width:200px;">
-                <label style="font-weight:700; font-size:0.84rem;">New Admin Password</label>
-                <div class="pw-wrap">
-                  <input id="newAdminPwInput" type="password" class="form-control" placeholder="Enter new admin password" />
-                  <button type="button" class="pw-eye" onclick="togglePw('newAdminPwInput', this)">👁️</button>
-                </div>
+          <h2>Topic-Wise JEE Main Tests (25 Qs • 100 Marks • +4 / -1)</h2>
+          <p class="subtext" id="topicTestsSubtitle">Separated Class 11 and Class 12 topic-wise test modules.</p>
+          <div id="topicTestsGrid" class="split-grid">
+            <div id="c11TopicCol" class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11</h3>
+                <span class="badge badge-c11">Class 11 Batch</span>
               </div>
-              <button class="btn btn-primary" onclick="updateAdminPassword()">Save Password</button>
+              <div id="c11TopicList"></div>
+            </div>
+            <div id="c12TopicCol" class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12</h3>
+                <span class="badge badge-c12">Class 12 Batch</span>
+              </div>
+              <div id="c12TopicList"></div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; align-items:end; background:#f1f8f2; padding:14px; border-radius:10px; border:1px solid #b7d8be;">
+      <!-- TAB 2: COMBINED FULL TESTS -->
+      <div id="tab-fullTests" class="portal-tab hidden">
+        <div class="card">
+          <h2>Combined JEE Main Full-Syllabus Mock Tests (25 Qs • 100 Marks • +4 / -1)</h2>
+          <p class="subtext" id="fullTestsSubtitle">Separated Class 11 and Class 12 full-syllabus mock test series.</p>
+          <div id="fullTestsGrid" class="split-grid">
+            <div id="c11FullCol" class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11 Full Tests</h3>
+                <span class="badge badge-c11">5 Full Class 11 Mocks</span>
+              </div>
+              <div id="c11FullList"></div>
+            </div>
+            <div id="c12FullCol" class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12 Full Tests</h3>
+                <span class="badge badge-c12">5 Full Class 12 Mocks</span>
+              </div>
+              <div id="c12FullList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TEST SCHEDULE -->
+      <div id="tab-schedule" class="portal-tab hidden">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
             <div>
-              <label style="font-weight:700; font-size:0.86rem;">Select Batch / Class</label>
-              <select id="newStudentBatch" class="form-control">
-                <option value="plus1">Plus One (+1 / Class 11th)</option>
-                <option value="plus2">Plus Two (+2 / Class 12th)</option>
+              <h2>JEE Main Test Series Schedule (25 Dec 2026 – 15 Jan 2027)</h2>
+              <p class="subtext" style="margin-bottom:0;" id="scheduleSubtitle">Separated Class 11 and Class 12 examination schedules.</p>
+            </div>
+            <button class="btn btn-outline btn-sm no-print" type="button" onclick="window.print()">Download / Print Schedule PDF</button>
+          </div>
+          <div id="scheduleGrid" class="split-grid">
+            <div id="c11ScheduleCol" class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11 Schedule</h3>
+                <span class="badge badge-c11">Class 11 Batch</span>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Test Title &amp; Syllabus</th><th>Status</th></tr>
+                </thead>
+                <tbody id="c11ScheduleBody"></tbody>
+              </table>
+            </div>
+            <div id="c12ScheduleCol" class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12 Schedule</h3>
+                <span class="badge badge-c12">Class 12 Batch</span>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Test Title &amp; Syllabus</th><th>Status</th></tr>
+                </thead>
+                <tbody id="c12ScheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: LEADERBOARD -->
+      <div id="tab-leaderboard" class="portal-tab hidden">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2>JEE Main Batch-Wise Leaderboard</h2>
+              <p class="subtext" style="margin-bottom:0;" id="leaderboardSubtitle">Class 11 students see Class 11 rankings; Class 12 students see Class 12 rankings.</p>
+            </div>
+            <div style="min-width:240px;">
+              <select id="leaderboardTestFilter" onchange="renderLeaderboard()">
+                <option value="ALL">Cumulative Overall Ranking</option>
+              </select>
+            </div>
+          </div>
+          <div id="leaderboardGrid" class="split-grid">
+            <div id="c11LeaderboardCol" class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11 Leaderboard</h3>
+                <span id="c11RankedCount" class="badge badge-c11">0 Ranked</span>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Student</th><th>Net Score</th><th>Accuracy</th><th>Tests</th></tr>
+                </thead>
+                <tbody id="c11LeaderboardBody"></tbody>
+              </table>
+            </div>
+            <div id="c12LeaderboardCol" class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12 Leaderboard</h3>
+                <span id="c12RankedCount" class="badge badge-c12">0 Ranked</span>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Student</th><th>Net Score</th><th>Accuracy</th><th>Tests</th></tr>
+                </thead>
+                <tbody id="c12LeaderboardBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SCORECARD & ANALYSIS -->
+      <div id="tab-scorecard" class="portal-tab hidden">
+        <div class="card">
+          <h2>Student Scorecard &amp; Attempt Analysis</h2>
+          <p class="subtext" id="scorecardSubtitle">Detailed test performance, accuracy, and question-by-question breakdown.</p>
+          <div id="scorecardContent"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ADMIN PANEL -->
+      <div id="tab-adminPanel" class="portal-tab hidden">
+        <!-- Add Student & Credential Section -->
+        <div class="card">
+          <h2>Add Student &amp; Credential</h2>
+          <p class="subtext">Create student credentials strictly by batch (Class 11 or Class 12). Class 11 IDs see only Class 11 tests; Class 12 IDs see only Class 12 tests.</p>
+          <div id="adminActionAlert" class="alert hidden"></div>
+          <form onsubmit="handleAddStudent(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;">
+            <div>
+              <label for="newStudentBatch" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Select Batch / Class</label>
+              <select id="newStudentBatch" required>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
               </select>
             </div>
             <div>
-              <label style="font-weight:700; font-size:0.86rem;">Student Full Name</label>
-              <input id="newStudentName" type="text" class="form-control" placeholder="Enter student name" />
+              <label for="newStudentName" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Student Full Name</label>
+              <input id="newStudentName" type="text" placeholder="e.g. Aarav Sharma" required />
             </div>
             <div>
-              <label style="font-weight:700; font-size:0.86rem;">Custom Student ID (Optional)</label>
-              <input id="newStudentId" type="text" class="form-control" placeholder="Auto-generated if blank" />
+              <label for="newStudentId" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Custom Student ID (Optional)</label>
+              <input id="newStudentId" type="text" placeholder="Auto-generated if blank" />
             </div>
             <div>
-              <label style="font-weight:700; font-size:0.86rem;">Student Password</label>
-              <div class="pw-wrap">
-                <input id="newStudentPw" type="password" class="form-control" placeholder="Auto-generated if blank" />
-                <button type="button" class="pw-eye" onclick="togglePw('newStudentPw', this)">👁️</button>
+              <label for="newStudentPass" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Student Password</label>
+              <div class="input-row">
+                <input id="newStudentPass" type="password" placeholder="Create password" required />
+                <button class="btn btn-outline btn-sm" type="button" onclick="togglePassVisibility('newStudentPass', this)">Show</button>
               </div>
             </div>
             <div>
-              <button class="btn btn-primary" style="width:100%;" onclick="addStudent()">+ Add Student &amp; Issue ID</button>
+              <button class="btn btn-primary" style="width:100%;" type="submit">+ Add Student &amp; Issue ID</button>
             </div>
-          </div>
+          </form>
 
-          <div id="issuedCredentialBanner" class="hidden" style="margin-top:12px; padding:12px; border-radius:10px; background:#dcfce7; border:1.5px solid #22c55e; font-weight:700;"></div>
-
-          <div class="grid-2" style="margin-top:18px;">
-            <div class="col-plus1">
-              <div class="col-header">
-                <h3>📘 Plus One (+1 / Class 11th) Students</h3>
-                <span id="countStudPlus1" class="status-chip status-attempted">0 Students</span>
+          <div class="split-grid" style="margin-top:18px;">
+            <div class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11 Students</h3>
+                <span id="c11StudentCount" class="badge badge-c11">0 Students</span>
               </div>
               <table>
                 <thead><tr><th>Student ID</th><th>Name</th><th>Password</th><th>Action</th></tr></thead>
-                <tbody id="studListPlus1"></tbody>
+                <tbody id="c11StudentTable"></tbody>
               </table>
             </div>
-            <div class="col-plus2">
-              <div class="col-header">
-                <h3>📗 Plus Two (+2 / Class 12th) Students</h3>
-                <span id="countStudPlus2" class="status-chip status-open">0 Students</span>
+            <div class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12 Students</h3>
+                <span id="c12StudentCount" class="badge badge-c12">0 Students</span>
               </div>
               <table>
                 <thead><tr><th>Student ID</th><th>Name</th><th>Password</th><th>Action</th></tr></thead>
-                <tbody id="studListPlus2"></tbody>
+                <tbody id="c12StudentTable"></tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 2: SEPARATE CLASS 11 (+1) & CLASS 12 (+2) TEST SERIES CONTROL -->
+        <!-- Change Admin Password -->
         <div class="card">
-          <h2 style="margin-top:0;">Batch-Wise Test Series Control — Class 11th (+1) &amp; Class 12th (+2)</h2>
-          <p style="margin:0 0 16px; font-size:0.88rem; color:#334155;">
-            All tests remain locked for students by default until unlocked/launched here. Class 11th (+1) and Class 12th (+2) test series are completely separated below.
-          </p>
-          <div class="grid-2">
-            <!-- CLASS 11 (+1) TEST SERIES COLUMN -->
-            <div class="col-plus1">
-              <div class="col-header">
-                <h3>📘 Class 11th / Plus One (+1) Test Series</h3>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-blue btn-sm" onclick="setBatchLock('plus1', false)">🚀 Launch All +1</button>
-                  <button class="btn btn-danger btn-sm" onclick="setBatchLock('plus1', true)">🔒 Lock All +1</button>
-                </div>
-              </div>
-              <div id="adminTestsPlus1"></div>
+          <h2>Change Admin Password</h2>
+          <p class="subtext">Update your private Admin Panel password stored in this browser.</p>
+          <form onsubmit="handleChangeAdminPassword(event)" style="display:flex;flex-wrap:wrap;gap:10px;max-width:480px;">
+            <div class="input-row" style="flex:1;min-width:220px;">
+              <input id="newAdminPassInput" type="password" placeholder="Enter new admin password (min 6 chars)" minlength="6" required />
+              <button class="btn btn-outline btn-sm" type="button" onclick="togglePassVisibility('newAdminPassInput', this)">Show</button>
             </div>
+            <button class="btn btn-accent" type="submit">Save Password</button>
+          </form>
+        </div>
 
-            <!-- CLASS 12 (+2) TEST SERIES COLUMN -->
-            <div class="col-plus2">
-              <div class="col-header">
-                <h3>📗 Class 12th / Plus Two (+2) Test Series</h3>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-emerald btn-sm" onclick="setBatchLock('plus2', false)">🚀 Launch All +2</button>
-                  <button class="btn btn-danger btn-sm" onclick="setBatchLock('plus2', true)">🔒 Lock All +2</button>
+        <!-- Batch-Wise Test Series Control -->
+        <div class="card">
+          <h2>Batch-Wise Test Series Control — Class 11 &amp; Class 12</h2>
+          <p class="subtext">All tests remain locked for students by default until unlocked/launched here. Class 11 and Class 12 test series are completely separated below.</p>
+          <div class="split-grid">
+            <div class="batch-box c11-box">
+              <div class="batch-header">
+                <h3 class="c11-title">Class 11 Test Series</h3>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-c11 btn-sm" type="button" onclick="setAllBatchTests('Class 11', true)">Launch All Class 11</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="setAllBatchTests('Class 11', false)">Lock All Class 11</button>
                 </div>
               </div>
-              <div id="adminTestsPlus2"></div>
+              <div id="adminC11TestControls"></div>
+            </div>
+            <div class="batch-box c12-box">
+              <div class="batch-header">
+                <h3 class="c12-title">Class 12 Test Series</h3>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-c12 btn-sm" type="button" onclick="setAllBatchTests('Class 12', true)">Launch All Class 12</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="setAllBatchTests('Class 12', false)">Lock All Class 12</button>
+                </div>
+              </div>
+              <div id="adminC12TestControls"></div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CBT EXAM ENGINE VIEW -->
-    <div id="cbtView" class="card hidden">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:2px solid #cbd5e1; padding-bottom:12px; margin-bottom:16px;">
+    <!-- CBT MOCK TEST ENGINE -->
+    <div id="cbtSection" class="hidden">
+      <div class="cbt-header">
         <div>
-          <span id="cbtBatchBadge" class="status-chip status-attempted"></span>
-          <h2 id="cbtTitle" style="margin:4px 0 2px; font-size:1.2rem;"></h2>
-          <div style="font-size:0.84rem; color:#334155;">25 Questions • 100 Marks (+4 Correct, -1 Wrong) • Status: <strong>Attempted</strong></div>
+          <h2 id="cbtTestTitle" style="font-size:1.15rem;">JEE Main CBT Mock Test</h2>
+          <p id="cbtTestMeta" style="font-size:0.82rem;color:#cbd5e1;">25 Questions • 100 Marks (+4 Correct, -1 Wrong) • Status: In Progress</p>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div id="cbtTimer" style="font-size:1.25rem; font-weight:800; background:#fef3c7; border:1.5px solid #f59e0b; padding:6px 14px; border-radius:9px;">60:00</div>
-          <button class="btn btn-primary" onclick="submitCbtTest()">Submit Test</button>
-          <button class="btn btn-outline" onclick="exitCbtTest()">Exit</button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="cbtTimer" class="timer-box">60:00</div>
+          <button class="btn btn-success btn-sm" type="button" onclick="submitCbtExam(false)">Submit Test</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="exitCbtExam()">Exit</button>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns: 2.3fr 1fr; gap:18px;">
-        <div>
-          <div id="cbtQuestionBox" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:16px; min-height:260px;"></div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
-            <button class="btn btn-outline btn-sm" onclick="prevQuestion()">← Previous</button>
-            <button class="btn btn-outline btn-sm" onclick="clearResponse()">Clear Response</button>
-            <button class="btn btn-sm" style="background:#facc15; color:#000;" onclick="markForReview()">Mark for Review</button>
-            <button class="btn btn-primary btn-sm" onclick="saveAndNext()">Save &amp; Next →</button>
+      <div class="cbt-body">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong id="cbtQuestionNumber" style="color:var(--primary);">Question 1 of 25</strong>
+            <span class="badge badge-c11">+4 / -1 Marking</span>
+          </div>
+          <p id="cbtQuestionText" style="font-size:1.02rem;font-weight:600;margin-bottom:16px;"></p>
+          <div id="cbtOptionsContainer"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <button class="btn btn-outline btn-sm" type="button" onclick="prevQuestion()">&larr; Previous</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="clearResponse()">Clear Response</button>
+            <button class="btn btn-accent btn-sm" type="button" onclick="markForReviewAndNext()">Mark for Review</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="saveAndNext()">Save &amp; Next &rarr;</button>
           </div>
         </div>
-        <div style="background:#f1f8f2; border:1px solid #b7d8be; border-radius:12px; padding:14px;">
-          <h4 style="margin:0 0 10px;">Question Palette (1–25)</h4>
+
+        <div class="card">
+          <h3 style="font-size:0.98rem;color:var(--primary);margin-bottom:4px;">Question Palette (1–25)</h3>
+          <p style="font-size:0.78rem;color:var(--muted);">Green: Answered | Yellow: Marked | White: Not Visited</p>
           <div id="cbtPalette" class="palette-grid"></div>
-          <div style="margin-top:12px; font-size:0.78rem; color:#334155;">
-            🟩 Answered &nbsp; 🟨 Marked &nbsp; ⬜ Not Visited
-          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "pmc_iit_jee_state_v4";
+    const STORAGE_KEYS = {
+      ADMIN_PASS: 'pmc_iitjee_admin_pass_v4',
+      STUDENTS: 'pmc_iitjee_students_v4',
+      TEST_LOCKS: 'pmc_iitjee_test_locks_v4',
+      ATTEMPTS: 'pmc_iitjee_attempts_v4',
+      SESSION: 'pmc_iitjee_session_v4'
+    };
 
-    const DEFAULT_TESTS = [
-      { id: "p1_t1", batch: "plus1", type: "topic", date: "25 Dec 2026", title: "+1 Topic Test 1: Sets, Relations & Functions", syllabus: "Domain, Range, Periodic & Inverse Functions, Functional Equations (JEE Main PYQ Level)" },
-      { id: "p1_t2", batch: "plus1", type: "topic", date: "27 Dec 2026", title: "+1 Topic Test 2: Quadratic Equations & Complex Numbers", syllabus: "Location of Roots, Argand Plane, Rotation & De Moivre Theorem (JEE Main PYQ Level)" },
-      { id: "p1_t3", batch: "plus1", type: "topic", date: "29 Dec 2026", title: "+1 Topic Test 3: Sequences, Series & Binomial Theorem", syllabus: "AP/GP/HP, AGP, Telescopic Sums, Multinomial & General Term (JEE Main PYQ Level)" },
-      { id: "p1_t4", batch: "plus1", type: "topic", date: "02 Jan 2027", title: "+1 Topic Test 4: Permutations, Combinations & Trigonometry", syllabus: "Circular Permutations, Distribution, Trig Identities & Equations (JEE Main PYQ Level)" },
-      { id: "p1_t5", batch: "plus1", type: "topic", date: "06 Jan 2027", title: "+1 Topic Test 5: Straight Lines & Conic Sections", syllabus: "Family of Lines, Circles, Parabola, Ellipse & Hyperbola Tangents (JEE Main PYQ Level)" },
-      { id: "p1_t6", batch: "plus1", type: "topic", date: "08 Jan 2027", title: "+1 Topic Test 6: Limits, Derivatives & Statistics", syllabus: "Standard Limits, First Principle Derivatives, Mean & Variance (JEE Main PYQ Level)" },
+    const DEFAULT_ADMIN_PASS = 'PMC@ADMIN2026';
 
-      { id: "p1_f1", batch: "plus1", type: "full", date: "26 Dec 2026", title: "+1 Full-Syllabus Mock Test 1 (Complete Class XI Maths)", syllabus: "Complete Class 11th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p1_f2", batch: "plus1", type: "full", date: "30 Dec 2026", title: "+1 Full-Syllabus Mock Test 2 (Complete Class XI Maths)", syllabus: "Complete Class 11th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p1_f3", batch: "plus1", type: "full", date: "05 Jan 2027", title: "+1 Full-Syllabus Mock Test 3 (Complete Class XI Maths)", syllabus: "Complete Class 11th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p1_f4", batch: "plus1", type: "full", date: "10 Jan 2027", title: "+1 Full-Syllabus Mock Test 4 (Complete Class XI Maths)", syllabus: "Complete Class 11th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p1_f5", batch: "plus1", type: "full", date: "14 Jan 2027", title: "+1 Full-Syllabus Mock Test 5 (Complete Class XI Maths)", syllabus: "Complete Class 11th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
+    const TESTS_CATALOG = [
+      // CLASS 11 TOPIC-WISE TESTS
+      { id: 'c11-tw-1', batch: 'Class 11', category: 'Topic-Wise', date: '25 Dec 2026', title: 'Class 11 Topic Test 1: Sets, Relations, Functions & Trigonometry', syllabus: 'Sets, Relations, Functions, Trigonometric Ratios & Equations' },
+      { id: 'c11-tw-2', batch: 'Class 11', category: 'Topic-Wise', date: '28 Dec 2026', title: 'Class 11 Topic Test 2: Complex Numbers & Quadratic Equations', syllabus: 'Argand Plane, Roots, Nature of Roots, Sequence & Series' },
+      { id: 'c11-tw-3', batch: 'Class 11', category: 'Topic-Wise', date: '02 Jan 2027', title: 'Class 11 Topic Test 3: Permutations, Combinations & Binomial Theorem', syllabus: 'Counting Principles, nCr Properties, General & Middle Terms' },
+      { id: 'c11-tw-4', batch: 'Class 11', category: 'Topic-Wise', date: '07 Jan 2027', title: 'Class 11 Topic Test 4: Straight Lines & Conic Sections', syllabus: 'Slope, Circle, Parabola, Ellipse, Hyperbola, Limits & Derivatives' },
 
-      { id: "p2_t1", batch: "plus2", type: "topic", date: "25 Dec 2026", title: "+2 Topic Test 1: Relations, Functions & ITF", syllabus: "Equivalence Relations, Bijective Functions & Inverse Trig Properties (JEE Main PYQ Level)" },
-      { id: "p2_t2", batch: "plus2", type: "topic", date: "31 Dec 2026", title: "+2 Topic Test 2: Matrices, Determinants & Probability", syllabus: "Cramer Rule, Adjoint Properties, Bayes Theorem & Random Variables (JEE Main PYQ Level)" },
-      { id: "p2_t3", batch: "plus2", type: "topic", date: "02 Jan 2027", title: "+2 Topic Test 3: Differential Calculus (Limits to AOD)", syllabus: "L-Hospital, Continuity, Differentiability, Tangent-Normal & Maxima-Minima (JEE Main PYQ Level)" },
-      { id: "p2_t4", batch: "plus2", type: "topic", date: "04 Jan 2027", title: "+2 Topic Test 4: Integral Calculus & Differential Equations", syllabus: "King Property, Walli Formula, Area Under Curves & Linear DE (JEE Main PYQ Level)" },
-      { id: "p2_t5", batch: "plus2", type: "topic", date: "08 Jan 2027", title: "+2 Topic Test 5: Vectors & 3D Geometry", syllabus: "Scalar/Vector Triple Product, Shortest Distance & Line-Plane Geometry (JEE Main PYQ Level)" },
+      // CLASS 11 COMBINED FULL TESTS (5 Full-Syllabus Mocks)
+      { id: 'c11-ft-1', batch: 'Class 11', category: 'Full-Syllabus', date: '26 Dec 2026', title: 'Class 11 Full-Syllabus Mock Test 1 (JEE Main Pattern)', syllabus: 'Complete Class 11 Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c11-ft-2', batch: 'Class 11', category: 'Full-Syllabus', date: '30 Dec 2026', title: 'Class 11 Full-Syllabus Mock Test 2 (JEE Main Pattern)', syllabus: 'Complete Class 11 Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c11-ft-3', batch: 'Class 11', category: 'Full-Syllabus', date: '05 Jan 2027', title: 'Class 11 Full-Syllabus Mock Test 3 (JEE Main Pattern)', syllabus: 'Complete Class 11 Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c11-ft-4', batch: 'Class 11', category: 'Full-Syllabus', date: '10 Jan 2027', title: 'Class 11 Full-Syllabus Mock Test 4 (JEE Main Pattern)', syllabus: 'Complete Class 11 Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c11-ft-5', batch: 'Class 11', category: 'Full-Syllabus', date: '14 Jan 2027', title: 'Class 11 Full-Syllabus Mock Test 5 (JEE Main Pattern)', syllabus: 'Complete Class 11 Mathematics Syllabus (25 Qs • 100 Marks)' },
 
-      { id: "p2_f1", batch: "plus2", type: "full", date: "09 Jan 2027", title: "+2 Combined Full-Syllabus Mock 1 (Complete XI & XII Maths)", syllabus: "Complete Class 11th & 12th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p2_f2", batch: "plus2", type: "full", date: "11 Jan 2027", title: "+2 Combined Full-Syllabus Mock 2 (Complete XI & XII Maths)", syllabus: "Complete Class 11th & 12th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p2_f3", batch: "plus2", type: "full", date: "13 Jan 2027", title: "+2 Combined Full-Syllabus Mock 3 (Complete XI & XII Maths)", syllabus: "Complete Class 11th & 12th JEE Main Maths Syllabus (25 PYQ-Level Questions)" },
-      { id: "p2_f4", batch: "plus2", type: "full", date: "15 Jan 2027", title: "+2 Combined Grand Finale Mock 4 (Complete XI & XII Maths)", syllabus: "Complete Class 11th & 12th JEE Main Maths Syllabus (25 PYQ-Level Questions)" }
+      // CLASS 12 TOPIC-WISE TESTS
+      { id: 'c12-tw-1', batch: 'Class 12', category: 'Topic-Wise', date: '25 Dec 2026', title: 'Class 12 Topic Test 1: Relations, Functions & Inverse Trigonometry', syllabus: 'Equivalence Relations, Bijective Functions, Principal Value Branch' },
+      { id: 'c12-tw-2', batch: 'Class 12', category: 'Topic-Wise', date: '29 Dec 2026', title: 'Class 12 Topic Test 2: Matrices, Determinants & Linear Equations', syllabus: 'Adjoint, Inverse, Cramer Rule, System Consistency' },
+      { id: 'c12-tw-3', batch: 'Class 12', category: 'Topic-Wise', date: '03 Jan 2027', title: 'Class 12 Topic Test 3: Continuity, Differentiability & AOD', syllabus: 'Chain Rule, Rolle/LMVT, Maxima & Minima, Monotonicity' },
+      { id: 'c12-tw-4', batch: 'Class 12', category: 'Topic-Wise', date: '08 Jan 2027', title: 'Class 12 Topic Test 4: Integral Calculus, Vectors & 3D Geometry', syllabus: 'Definite Integrals, Differential Equations, Skew Lines, Probability' },
+
+      // CLASS 12 COMBINED FULL TESTS (5 Full-Syllabus Mocks)
+      { id: 'c12-ft-1', batch: 'Class 12', category: 'Full-Syllabus', date: '27 Dec 2026', title: 'Class 12 Full-Syllabus Mock Test 1 (JEE Main Pattern)', syllabus: 'Complete Class 12 & Target JEE Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c12-ft-2', batch: 'Class 12', category: 'Full-Syllabus', date: '31 Dec 2026', title: 'Class 12 Full-Syllabus Mock Test 2 (JEE Main Pattern)', syllabus: 'Complete Class 12 & Target JEE Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c12-ft-3', batch: 'Class 12', category: 'Full-Syllabus', date: '06 Jan 2027', title: 'Class 12 Full-Syllabus Mock Test 3 (JEE Main Pattern)', syllabus: 'Complete Class 12 & Target JEE Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c12-ft-4', batch: 'Class 12', category: 'Full-Syllabus', date: '11 Jan 2027', title: 'Class 12 Full-Syllabus Mock Test 4 (JEE Main Pattern)', syllabus: 'Complete Class 12 & Target JEE Mathematics Syllabus (25 Qs • 100 Marks)' },
+      { id: 'c12-ft-5', batch: 'Class 12', category: 'Full-Syllabus', date: '15 Jan 2027', title: 'Class 12 Full-Syllabus Mock Test 5 (JEE Main Pattern)', syllabus: 'Complete Class 12 & Target JEE Mathematics Syllabus (25 Qs • 100 Marks)' }
     ];
 
-    function loadState() {
+    const C11_QUESTION_BANK = [
+      { q: 'If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, then the number of subsets of (A × B) ∩ (B × A) is:', opts: ['4', '8', '16', '32'], ans: 2 },
+      { q: 'The value of sin(20°) sin(40°) sin(60°) sin(80°) is:', opts: ['1/16', '3/16', '3/8', '1/8'], ans: 1 },
+      { q: 'If z = (1 + i)/(1 - i), then z^100 equals:', opts: ['1', '-1', 'i', '-i'], ans: 0 },
+      { q: 'If α and β are roots of x² - 5x + 6 = 0, then the equation with roots α² and β² is:', opts: ['x² - 13x + 36 = 0', 'x² - 25x + 36 = 0', 'x² + 13x + 36 = 0', 'x² - 13x + 12 = 0'], ans: 0 },
+      { q: 'The sum of infinite geometric series 1 + 1/3 + 1/9 + 1/27 + ... is:', opts: ['3/2', '2/3', '4/3', '3'], ans: 0 },
+      { q: 'How many 4-digit even numbers can be formed using digits 1, 2, 3, 4, 5 without repetition?', opts: ['24', '36', '48', '60'], ans: 2 },
+      { q: 'The coefficient of x³ in the expansion of (1 + 2x)^6 is:', opts: ['80', '120', '160', '240'], ans: 2 },
+      { q: 'The distance between parallel lines 3x + 4y - 7 = 0 and 3x + 4y + 8 = 0 is:', opts: ['1', '2', '3', '15'], ans: 2 },
+      { q: 'The radius of the circle x² + y² - 6x + 8y - 11 = 0 is:', opts: ['4', '5', '6', '7'], ans: 2 },
+      { q: 'The length of the latus rectum of the parabola y² = 12x is:', opts: ['3', '6', '12', '24'], ans: 2 },
+      { q: 'The eccentricity of the ellipse x²/25 + y²/16 = 1 is:', opts: ['3/5', '4/5', '3/4', '9/25'], ans: 0 },
+      { q: 'Evaluate lim (x → 0) (sin 5x) / (tan 3x):', opts: ['3/5', '5/3', '1', '0'], ans: 1 },
+      { q: 'If f(x) = x³ - 3x² + 4, then f'(2) is equal to:', opts: ['0', '2', '4', '6'], ans: 0 },
+      { q: 'The variance of first 5 natural numbers (1, 2, 3, 4, 5) is:', opts: ['2', '2.5', '3', '4'], ans: 0 },
+      { q: 'Two dice are thrown simultaneously. The probability of getting a sum of 9 is:', opts: ['1/9', '1/12', '1/6', '5/36'], ans: 0 },
+      { q: 'If nC8 = nC6, then the value of nC2 is:', opts: ['91', '105', '78', '66'], ans: 0 },
+      { q: 'The angle between the lines y = x + 2 and y = √3 x + 5 is:', opts: ['15°', '30°', '45°', '60°'], ans: 0 },
+      { q: 'If tan A = 1/2 and tan B = 1/3, then A + B equals:', opts: ['π/6', 'π/4', 'π/3', 'π/2'], ans: 1 },
+      { q: 'The domain of real function f(x) = √(9 - x²) is:', opts: ['(-3, 3)', '[-3, 3]', '[0, 3]', '(-∞, 3]'], ans: 1 },
+      { q: 'The sum of first 20 odd natural numbers is:', opts: ['200', '380', '400', '420'], ans: 2 },
+      { q: 'The modulus of complex number 3 - 4i is:', opts: ['1', '5', '7', '25'], ans: 1 },
+      { q: 'If 3x - 7 > 2(x - 6) and 6 - x > 11 - 2x, then integer x can be:', opts: ['6', '4', '2', '-6'], ans: 0 },
+      { q: 'The equation of hyperbola with vertices (±2, 0) and foci (±3, 0) is:', opts: ['x²/4 - y²/5 = 1', 'x²/5 - y²/4 = 1', 'x²/4 - y²/9 = 1', 'x²/9 - y²/4 = 1'], ans: 0 },
+      { q: 'Evaluate lim (x → 2) (x³ - 8) / (x - 2):', opts: ['4', '8', '12', '16'], ans: 2 },
+      { q: 'The number of terms in the expansion of (x + y)^10 is:', opts: ['9', '10', '11', '12'], ans: 2 }
+    ];
+
+    const C12_QUESTION_BANK = [
+      { q: 'The principal value of sin⁻¹(-1/2) + cos⁻¹(-1/2) is:', opts: ['π/2', 'π/3', 'π/6', 'π'], ans: 0 },
+      { q: 'If A is a 3×3 matrix with |A| = 4, then |2A| equals:', opts: ['8', '16', '32', '64'], ans: 2 },
+      { q: 'If f(x) = |x - 2|, then at x = 2 the function f(x) is:', opts: ['Continuous and differentiable', 'Continuous but not differentiable', 'Discontinuous', 'None of these'], ans: 1 },
+      { q: 'The derivative of sin⁻¹(2x / (1 + x²)) with respect to x for |x| < 1 is:', opts: ['1/(1 + x²)', '2/(1 + x²)', '-2/(1 + x²)', '2/√(1 - x²)'], ans: 1 },
+      { q: 'The function f(x) = x² - 4x + 6 is strictly increasing on:', opts: ['(-∞, 2)', '(2, ∞)', '(-∞, ∞)', '(0, 2)'], ans: 1 },
+      { q: 'Evaluate ∫₀^(π/2) (sin³ x) / (sin³ x + cos³ x) dx:', opts: ['π/2', 'π/4', 'π/3', '0'], ans: 1 },
+      { q: 'The area bounded by the curve y = x², x-axis, and lines x = 0, x = 3 is:', opts: ['3', '6', '9', '27'], ans: 2 },
+      { q: 'The order and degree of differential equation (d²y/dx²)³ + (dy/dx)⁴ + y = 0 are:', opts: ['2, 3', '3, 2', '2, 4', '4, 2'], ans: 0 },
+      { q: 'If |a| = 3, |b| = 4 and |a + b| = 5, then |a - b| is:', opts: ['3', '4', '5', '7'], ans: 2 },
+      { q: 'The angle between vectors a = i + j - k and b = i - j + k is:', opts: ['cos⁻¹(1/3)', 'cos⁻¹(-1/3)', 'π/3', 'π/2'], ans: 1 },
+      { q: 'The direction cosines of a line equally inclined to all three coordinate axes are:', opts: ['(±1/√3, ±1/√3, ±1/√3)', '(1/3, 1/3, 1/3)', '(1, 1, 1)', '(±1/√2, ±1/√2, 0)'], ans: 0 },
+      { q: 'If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, then P(A | B) is:', opts: ['0.4', '0.5', '0.2', '0.8'], ans: 0 },
+      { q: 'If A is a skew-symmetric matrix of odd order, then |A| is always:', opts: ['1', '-1', '0', 'Undefined'], ans: 2 },
+      { q: 'Evaluate ∫ e^x (sin x + cos x) dx:', opts: ['e^x cos x + C', 'e^x sin x + C', '-e^x sin x + C', 'e^x (sin x - cos x) + C'], ans: 1 },
+      { q: 'The maximum value of Z = 3x + 4y subject to x + y ≤ 4, x ≥ 0, y ≥ 0 is:', opts: ['12', '16', '20', '24'], ans: 1 },
+      { q: 'Let R be a relation on {1, 2, 3} given by R = {(1,1), (2,2), (3,3), (1,2)}. Then R is:', opts: ['Reflexive and symmetric', 'Reflexive and transitive', 'Symmetric and transitive', 'Equivalence relation'], ans: 1 },
+      { q: 'If y = x^x, then dy/dx at x = 1 is:', opts: ['0', '1', 'e', '2'], ans: 1 },
+      { q: 'The slope of normal to the curve y = 2x² + 3 sin x at x = 0 is:', opts: ['3', '1/3', '-1/3', '-3'], ans: 2 },
+      { q: 'Evaluate ∫₋₂² |x| dx:', opts: ['0', '2', '4', '8'], ans: 2 },
+      { q: 'The projection of vector 2i + 3j + 2k on vector i + 2j + k is:', opts: ['10/√6', '5/√6', '10/6', '6/√10'], ans: 0 },
+      { q: 'If two events A and B are independent with P(A) = 1/3 and P(B) = 1/4, then P(A ∪ B) is:', opts: ['1/12', '1/2', '7/12', '5/12'], ans: 1 },
+      { q: 'The value of determinant |1 2 3; 4 5 6; 7 8 9| is:', opts: ['0', '1', '-1', '45'], ans: 0 },
+      { q: 'The integrating factor of differential equation dy/dx + y tan x = sec x is:', opts: ['cos x', 'sec x', 'tan x', 'sin x'], ans: 1 },
+      { q: 'Evaluate lim (x → 0) (e^(3x) - 1) / x:', opts: ['1', '3', '1/3', '0'], ans: 1 },
+      { q: 'The shortest distance between lines r = i + j + λ(2i - j + k) and r = 2i + j - k + μ(3i - 5j + 2k) is:', opts: ['10/√59', '5/√59', '1/√59', '0'], ans: 0 }
+    ];
+
+    let activeExamState = null;
+    let cbtTimerInterval = null;
+
+    function getAdminPassword() {
+      return localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || DEFAULT_ADMIN_PASS;
+    }
+
+    function getStudents() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.adminPw && Array.isArray(parsed.students)) {
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      const locks = {};
-      DEFAULT_TESTS.forEach(t => { locks[t.id] = true; });
-      return {
-        adminId: "admin",
-        adminPw: "PMC@9992223430",
-        students: [],
-        locks: locks,
-        openedTests: {},
-        results: {}
-      };
-    }
-
-    let state = loadState();
-    let currentUser = null;
-    let loginRole = "student";
-    let activeCbt = null;
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function togglePw(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "🙈";
-      } else {
-        inp.type = "password";
-        btn.textContent = "👁️";
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS) || '[]');
+      } catch (e) {
+        return [];
       }
     }
 
-    function switchLoginRole(role) {
-      loginRole = role;
-      document.getElementById("tabStudentLogin").classList.toggle("active", role === "student");
-      document.getElementById("tabAdminLogin").classList.toggle("active", role === "admin");
-      document.getElementById("loginHeading").textContent = role === "admin" ? "Admin Panel Login" : "Student Credential Login";
-      document.getElementById("loginIdLabel").textContent = role === "admin" ? "Admin ID" : "Student ID";
-      document.getElementById("loginIdInput").placeholder = role === "admin" ? "Enter Admin ID" : "e.g., PMC11-101 or PMC12-201";
-      document.getElementById("loginError").classList.add("hidden");
+    function saveStudents(list) {
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(list));
     }
 
-    function handleLogin() {
-      const idVal = document.getElementById("loginIdInput").value.trim();
-      const pwVal = document.getElementById("loginPwInput").value.trim();
-      const errBox = document.getElementById("loginError");
-      errBox.classList.add("hidden");
-
-      if (loginRole === "admin") {
-        if (idVal.toLowerCase() === state.adminId.toLowerCase() && pwVal === state.adminPw) {
-          currentUser = { role: "admin", id: "admin", name: "Admin (PMC Sirsa)", batch: "all" };
-          enterApp();
-          return;
-        }
-        errBox.textContent = "Invalid Admin ID or Password.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      const matched = state.students.find(
-        s => s.id.toLowerCase() === idVal.toLowerCase() && s.password === pwVal
-      );
-      if (!matched) {
-        errBox.textContent = "Invalid Student ID or Password. Only Admin-issued credentials can log in.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-      currentUser = { role: "student", id: matched.id, name: matched.name, batch: matched.batch };
-      enterApp();
-    }
-
-    function logout() {
-      if (activeCbt && activeCbt.timerId) clearInterval(activeCbt.timerId);
-      activeCbt = null;
-      currentUser = null;
-      document.getElementById("cbtView").classList.add("hidden");
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-      document.getElementById("userBadge").classList.add("hidden");
-      document.getElementById("logoutBtn").classList.add("hidden");
-      document.getElementById("loginPwInput").value = "";
-    }
-
-    function enterApp() {
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("cbtView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-
-      const badge = document.getElementById("userBadge");
-      badge.classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.remove("hidden");
-
-      const adminBtn = document.getElementById("adminNavBtn");
-      const batchBanner = document.getElementById("batchBanner");
-
-      if (currentUser.role === "admin") {
-        badge.textContent = "🛡️ Admin Mode (+1 & +2)";
-        adminBtn.classList.remove("hidden");
-        batchBanner.textContent = "Admin View: Both Class 11th (+1) & Class 12th (+2) Batches";
-      } else {
-        const bLabel = currentUser.batch === "plus1" ? "Plus One (+1 / Class 11th)" : "Plus Two (+2 / Class 12th)";
-        badge.textContent = "🎓 " + currentUser.name + " (" + currentUser.id + ")";
-        adminBtn.classList.add("hidden");
-        batchBanner.textContent = "Active Batch: " + bLabel;
-      }
-
-      applyBatchVisibility();
-      renderAll();
-      showTab("topicTab");
-    }
-
-    function applyBatchVisibility() {
-      const isAdmin = currentUser.role === "admin";
-      const showP1 = isAdmin || currentUser.batch === "plus1";
-      const showP2 = isAdmin || currentUser.batch === "plus2";
-
-      ["topicPlus1Col", "fullPlus1Col", "schedPlus1Col", "lbPlus1Col"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", !showP1);
-      });
-      ["topicPlus2Col", "fullPlus2Col", "schedPlus2Col", "lbPlus2Col"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", !showP2);
-      });
-      ["topicGrid", "fullGrid", "scheduleGrid", "lbGrid"].forEach(id => {
-        const el = document.getElementById(id);
-        el.style.gridTemplateColumns = isAdmin ? "" : "1fr";
-      });
-    }
-
-    function showTab(tabId) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-      document.querySelectorAll("#mainNavTabs .nav-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
-      });
-      document.getElementById(tabId).classList.remove("hidden");
-      renderAll();
-    }
-
-    function isTestAttemptedByStudent(studentId, testId) {
-      const opened = state.openedTests[studentId] && state.openedTests[studentId][testId];
-      const submitted = state.results[studentId] && state.results[studentId][testId];
-      return Boolean(opened || submitted);
-    }
-
-    function renderTestCard(t) {
-      const locked = Boolean(state.locks[t.id]);
-      const isStudent = currentUser.role === "student";
-      const attempted = isStudent ? isTestAttemptedByStudent(currentUser.id, t.id) : false;
-
-      let statusHtml = locked
-        ? '<span class="status-chip status-locked">🔒 Locked by Admin</span>'
-        : '<span class="status-chip status-open">🟢 Open / Live</span>';
-
-      if (attempted) {
-        statusHtml += ' <span class="status-chip status-attempted">✅ Attempted</span>';
-      }
-
-      let actionHtml = "";
-      if (isStudent) {
-        if (locked) {
-          actionHtml = '<button class="btn btn-outline btn-sm" disabled>Locked</button>';
-        } else {
-          const btnLabel = attempted ? "Re-Open / Attempted" : "Start Test (CBT)";
-          actionHtml = '<button class="btn btn-primary btn-sm" onclick="openCbtTest('' + t.id + '')">' + btnLabel + '</button>';
-        }
-      } else {
-        actionHtml = locked
-          ? '<button class="btn btn-primary btn-sm" onclick="toggleSingleTestLock('' + t.id + '', false)">🚀 Launch</button>'
-          : '<button class="btn btn-danger btn-sm" onclick="toggleSingleTestLock('' + t.id + '', true)">🔒 Lock</button>';
-      }
-
-      return (
-        '<div class="test-item">' +
-          '<div style="flex:1; min-width:220px;">' +
-            '<div style="font-weight:800; color:#0f172a;">' + t.title + '</div>' +
-            '<div class="test-meta">📅 ' + t.date + ' • 25 Qs • 100 Marks • 60 Mins</div>' +
-            '<div class="test-meta">' + t.syllabus + '</div>' +
-            '<div style="margin-top:6px;">' + statusHtml + '</div>' +
-          '</div>' +
-          '<div>' + actionHtml + '</div>' +
-        '</div>'
-      );
-    }
-
-    function renderAll() {
-      if (!currentUser) return;
-
-      document.getElementById("topicPlus1List").innerHTML =
-        DEFAULT_TESTS.filter(t => t.batch === "plus1" && t.type === "topic").map(renderTestCard).join("");
-      document.getElementById("topicPlus2List").innerHTML =
-        DEFAULT_TESTS.filter(t => t.batch === "plus2" && t.type === "topic").map(renderTestCard).join("");
-
-      document.getElementById("fullPlus1List").innerHTML =
-        DEFAULT_TESTS.filter(t => t.batch === "plus1" && t.type === "full").map(renderTestCard).join("");
-      document.getElementById("fullPlus2List").innerHTML =
-        DEFAULT_TESTS.filter(t => t.batch === "plus2" && t.type === "full").map(renderTestCard).join("");
-
-      ["plus1", "plus2"].forEach(batch => {
-        const tbody = document.getElementById(batch === "plus1" ? "schedPlus1Body" : "schedPlus2Body");
-        tbody.innerHTML = DEFAULT_TESTS.filter(t => t.batch === batch).map(t => {
-          const locked = Boolean(state.locks[t.id]);
-          const attempted = currentUser.role === "student" && isTestAttemptedByStudent(currentUser.id, t.id);
-          const badge = attempted
-            ? '<span class="status-chip status-attempted">Attempted</span>'
-            : (locked ? '<span class="status-chip status-locked">Locked</span>' : '<span class="status-chip status-open">Unlocked</span>');
-          return '<tr><td><strong>' + t.date + '</strong></td><td><strong>' + t.title + '</strong><br><span style="font-size:0.8rem;color:#475569;">' + t.syllabus + '</span></td><td>' + badge + '</td></tr>';
-        }).join("");
-      });
-
-      renderLeaderboards();
-      renderScorecards();
-      if (currentUser.role === "admin") renderAdminPanel();
-    }
-
-    function renderLeaderboards() {
-      ["plus1", "plus2"].forEach(batch => {
-        const batchStudents = state.students.filter(s => s.batch === batch);
-        const rows = batchStudents.map(s => {
-          const resMap = state.results[s.id] || {};
-          const openedMap = state.openedTests[s.id] || {};
-          const attemptedIds = new Set([...Object.keys(resMap), ...Object.keys(openedMap)]);
-          let totalScore = 0, totalCorrect = 0, totalAttemptedQs = 0;
-          Object.values(resMap).forEach(r => {
-            totalScore += r.score;
-            totalCorrect += r.correct;
-            totalAttemptedQs += (r.correct + r.wrong);
-          });
-          const acc = totalAttemptedQs > 0 ? Math.round((totalCorrect / totalAttemptedQs) * 100) : 0;
-          return { name: s.name, id: s.id, score: totalScore, acc, tests: attemptedIds.size };
-        }).filter(r => r.tests > 0).sort((a, b) => b.score - a.score || b.acc - a.acc);
-
-        document.getElementById(batch === "plus1" ? "lbPlus1Count" : "lbPlus2Count").textContent = rows.length + " Ranked";
-        const tbody = document.getElementById(batch === "plus1" ? "lbPlus1Body" : "lbPlus2Body");
-        if (rows.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">No attempts recorded yet in this batch.</td></tr>';
-        } else {
-          tbody.innerHTML = rows.map((r, i) =>
-            '<tr><td><strong>#' + (i + 1) + '</strong></td><td>' + r.name + ' (' + r.id + ')</td><td><strong>' + r.score + '</strong></td><td>' + r.acc + '%</td><td>' + r.tests + '</td></tr>'
-          ).join("");
-        }
-      });
-    }
-
-    function renderScorecards() {
-      const box = document.getElementById("scorecardContent");
-      if (currentUser.role === "student") {
-        const myTests = DEFAULT_TESTS.filter(t => t.batch === currentUser.batch);
-        const resMap = state.results[currentUser.id] || {};
-        const openedMap = state.openedTests[currentUser.id] || {};
-        const rows = myTests.filter(t => resMap[t.id] || openedMap[t.id]).map(t => {
-          const r = resMap[t.id];
-          if (r) {
-            return '<tr><td><strong>' + t.title + '</strong></td><td><span class="status-chip status-attempted">Attempted (Submitted)</span></td><td><strong>' + r.score + ' / 100</strong></td><td>+' + r.correct + ' / -' + r.wrong + '</td><td>' + r.accuracy + '%</td></tr>';
-          }
-          return '<tr><td><strong>' + t.title + '</strong></td><td><span class="status-chip status-attempted">Attempted (Opened)</span></td><td>In Progress</td><td>—</td><td>—</td></tr>';
+    function getTestLocks() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEST_LOCKS) || '{}');
+        const locks = {};
+        TESTS_CATALOG.forEach(t => {
+          locks[t.id] = stored[t.id] === true; // locked (false) by default
         });
-        box.innerHTML = rows.length === 0
-          ? '<p style="color:#475569;">No tests opened or attempted yet. Open any unlocked test from your batch to start.</p>'
-          : '<table><thead><tr><th>Test Name</th><th>Status</th><th>Net Score</th><th>Right / Wrong</th><th>Accuracy</th></tr></thead><tbody>' + rows.join("") + '</tbody></table>';
+        return locks;
+      } catch (e) {
+        const locks = {};
+        TESTS_CATALOG.forEach(t => { locks[t.id] = false; });
+        return locks;
+      }
+    }
+
+    function saveTestLocks(locks) {
+      localStorage.setItem(STORAGE_KEYS.TEST_LOCKS, JSON.stringify(locks));
+    }
+
+    function getAttempts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAttempts(list) {
+      localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(list));
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSession(sessionObj) {
+      if (sessionObj) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionObj));
       } else {
-        box.innerHTML = '<div class="grid-2">' +
-          ["plus1", "plus2"].map(batch => {
-            const label = batch === "plus1" ? "📘 Plus One (+1 / Class 11th) Attempts" : "📗 Plus Two (+2 / Class 12th) Attempts";
-            const cls = batch === "plus1" ? "col-plus1" : "col-plus2";
-            const studs = state.students.filter(s => s.batch === batch);
-            const items = [];
-            studs.forEach(s => {
-              const resMap = state.results[s.id] || {};
-              const openedMap = state.openedTests[s.id] || {};
-              DEFAULT_TESTS.filter(t => t.batch === batch).forEach(t => {
-                if (resMap[t.id] || openedMap[t.id]) {
-                  const r = resMap[t.id];
-                  items.push('<tr><td>' + s.name + ' (' + s.id + ')</td><td>' + t.title + '</td><td><span class="status-chip status-attempted">Attempted</span></td><td>' + (r ? r.score + '/100' : 'Opened') + '</td></tr>');
-                }
-              });
-            });
-            return '<div class="' + cls + '"><div class="col-header"><h3>' + label + '</h3></div>' +
-              (items.length === 0 ? '<p style="font-size:0.86rem;color:#475569;">No student attempts in this batch yet.</p>' :
-                '<table><thead><tr><th>Student</th><th>Test</th><th>Status</th><th>Score</th></tr></thead><tbody>' + items.join("") + '</tbody></table>') +
-              '</div>';
-          }).join("") +
-        '</div>';
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
       }
     }
 
-    function renderAdminPanel() {
-      ["plus1", "plus2"].forEach(batch => {
-        const list = state.students.filter(s => s.batch === batch);
-        document.getElementById(batch === "plus1" ? "countStudPlus1" : "countStudPlus2").textContent = list.length + " Students";
-        const tbody = document.getElementById(batch === "plus1" ? "studListPlus1" : "studListPlus2");
-        if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;">No students added yet.</td></tr>';
-        } else {
-          tbody.innerHTML = list.map(s =>
-            '<tr><td><strong>' + s.id + '</strong></td><td>' + s.name + '</td><td><code>' + s.password + '</code></td>' +
-            '<td><button class="btn btn-danger btn-sm" onclick="removeStudent('' + s.id + '')">Remove</button></td></tr>'
-          ).join("");
+    function normalizeBatch(b) {
+      if (!b) return 'Class 11';
+      const s = String(b).toLowerCase();
+      if (s.includes('12') || s.includes('two') || s.includes('+2') || s.includes('xii')) return 'Class 12';
+      return 'Class 11';
+    }
+
+    function togglePassVisibility(inputId, btn) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      if (el.type === 'password') {
+        el.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        el.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function showAuthAlert(msg, type) {
+      const el = document.getElementById('authAlert');
+      el.textContent = msg;
+      el.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      el.classList.remove('hidden');
+    }
+
+    function clearAuthAlert() {
+      const el = document.getElementById('authAlert');
+      el.classList.add('hidden');
+      el.textContent = '';
+    }
+
+    function switchAuthTab(mode) {
+      clearAuthAlert();
+      const sTab = document.getElementById('tabStudentLogin');
+      const aTab = document.getElementById('tabAdminLogin');
+      const sCard = document.getElementById('studentLoginCard');
+      const aCard = document.getElementById('adminLoginCard');
+      if (mode === 'admin') {
+        aTab.classList.add('active');
+        sTab.classList.remove('active');
+        aCard.classList.remove('hidden');
+        sCard.classList.add('hidden');
+      } else {
+        sTab.classList.add('active');
+        aTab.classList.remove('active');
+        sCard.classList.remove('hidden');
+        aCard.classList.add('hidden');
+      }
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      clearAuthAlert();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+      const passVal = document.getElementById('studentPassInput').value;
+      const students = getStudents();
+      const found = students.find(s => s.id.toLowerCase() === idVal.toLowerCase() && s.password === passVal);
+      if (!found) {
+        showAuthAlert('Invalid Student ID or Password. Please check credentials issued by Admin.', 'error');
+        return;
+      }
+      const batch = normalizeBatch(found.batch);
+      setSession({ role: 'student', studentId: found.id, name: found.name, batch: batch });
+      renderPortal();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      clearAuthAlert();
+      const passVal = document.getElementById('adminPassInput').value;
+      if (passVal !== getAdminPassword()) {
+        showAuthAlert('Incorrect Admin Password. Please verify and try again.', 'error');
+        return;
+      }
+      setSession({ role: 'admin', name: 'Admin (PMC FOR IIT-JEE)' });
+      renderPortal();
+    }
+
+    function logoutSession() {
+      if (cbtTimerInterval) clearInterval(cbtTimerInterval);
+      activeExamState = null;
+      setSession(null);
+      document.getElementById('cbtSection').classList.add('hidden');
+      document.getElementById('portalSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('headerLogoutBtn').classList.add('hidden');
+      clearAuthAlert();
+    }
+
+    function switchPortalTab(tabId, btnEl) {
+      document.querySelectorAll('.portal-tab').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function applyBatchIsolation(session) {
+      const isAdmin = session.role === 'admin';
+      const batch = session.batch;
+
+      const c11TopicCol = document.getElementById('c11TopicCol');
+      const c12TopicCol = document.getElementById('c12TopicCol');
+      const c11FullCol = document.getElementById('c11FullCol');
+      const c12FullCol = document.getElementById('c12FullCol');
+      const c11SchedCol = document.getElementById('c11ScheduleCol');
+      const c12SchedCol = document.getElementById('c12ScheduleCol');
+      const c11LbCol = document.getElementById('c11LeaderboardCol');
+      const c12LbCol = document.getElementById('c12LeaderboardCol');
+
+      const grids = ['topicTestsGrid', 'fullTestsGrid', 'scheduleGrid', 'leaderboardGrid'];
+
+      if (isAdmin) {
+        c11TopicCol.classList.remove('hidden');
+        c12TopicCol.classList.remove('hidden');
+        c11FullCol.classList.remove('hidden');
+        c12FullCol.classList.remove('hidden');
+        c11SchedCol.classList.remove('hidden');
+        c12SchedCol.classList.remove('hidden');
+        c11LbCol.classList.remove('hidden');
+        c12LbCol.classList.remove('hidden');
+        grids.forEach(gid => document.getElementById(gid).classList.remove('single-col'));
+        document.getElementById('leaderboardTabBtn').textContent = 'Leaderboard (Class 11 & Class 12)';
+      } else if (batch === 'Class 11') {
+        c11TopicCol.classList.remove('hidden');
+        c12TopicCol.classList.add('hidden');
+        c11FullCol.classList.remove('hidden');
+        c12FullCol.classList.add('hidden');
+        c11SchedCol.classList.remove('hidden');
+        c12SchedCol.classList.add('hidden');
+        c11LbCol.classList.remove('hidden');
+        c12LbCol.classList.add('hidden');
+        grids.forEach(gid => document.getElementById(gid).classList.add('single-col'));
+        document.getElementById('leaderboardTabBtn').textContent = 'Class 11 Leaderboard';
+      } else {
+        c11TopicCol.classList.add('hidden');
+        c12TopicCol.classList.remove('hidden');
+        c11FullCol.classList.add('hidden');
+        c12FullCol.classList.remove('hidden');
+        c11SchedCol.classList.add('hidden');
+        c12SchedCol.classList.remove('hidden');
+        c11LbCol.classList.add('hidden');
+        c12LbCol.classList.remove('hidden');
+        grids.forEach(gid => document.getElementById(gid).classList.add('single-col'));
+        document.getElementById('leaderboardTabBtn').textContent = 'Class 12 Leaderboard';
+      }
+    }
+
+    function renderPortal() {
+      const session = getSession();
+      if (!session) return;
+
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('cbtSection').classList.add('hidden');
+      document.getElementById('portalSection').classList.remove('hidden');
+      document.getElementById('headerLogoutBtn').classList.remove('hidden');
+
+      const welcomeName = document.getElementById('welcomeName');
+      const welcomeBadge = document.getElementById('welcomeBatchBadge');
+      const adminNavTab = document.getElementById('adminNavTab');
+
+      if (session.role === 'admin') {
+        welcomeName.textContent = 'Welcome, Admin';
+        welcomeBadge.textContent = 'Admin Control (Class 11 & Class 12)';
+        welcomeBadge.className = 'badge badge-live';
+        adminNavTab.classList.remove('hidden');
+      } else {
+        welcomeName.textContent = 'Welcome, ' + session.name + ' (' + session.studentId + ')';
+        welcomeBadge.textContent = session.batch;
+        welcomeBadge.className = 'badge ' + (session.batch === 'Class 11' ? 'badge-c11' : 'badge-c12');
+        adminNavTab.classList.add('hidden');
+      }
+
+      applyBatchIsolation(session);
+      renderTestsLists(session);
+      renderSchedules(session);
+      populateLeaderboardFilter(session);
+      renderLeaderboard();
+      renderScorecards(session);
+      if (session.role === 'admin') {
+        renderAdminStudents();
+        renderAdminTestControls();
+      }
+    }
+
+    function renderTestsLists(session) {
+      const locks = getTestLocks();
+      const attempts = getAttempts();
+
+      const buildItemHtml = (t) => {
+        const isLive = locks[t.id] === true;
+        const attempted = session.role === 'student' && attempts.some(a => a.studentId === session.studentId && a.testId === t.id);
+        let statusBadge = isLive
+          ? '<span class="badge badge-live">Live / Unlocked</span>'
+          : '<span class="badge badge-locked">Locked by Admin</span>';
+        if (attempted) {
+          statusBadge += ' <span class="badge badge-attempted">Attempted</span>';
         }
-      });
+        let actionBtn = '';
+        if (session.role === 'student') {
+          if (attempted) {
+            actionBtn = '<button class="btn btn-outline btn-sm" type="button" onclick="viewAttemptDetails('' + t.id + '')">View Scorecard</button>';
+          } else if (isLive) {
+            const btnClass = t.batch === 'Class 11' ? 'btn-c11' : 'btn-c12';
+            actionBtn = '<button class="btn ' + btnClass + ' btn-sm" type="button" onclick="startCbtExam('' + t.id + '')">Start CBT Test</button>';
+          } else {
+            actionBtn = '<button class="btn btn-outline btn-sm" type="button" disabled>Locked</button>';
+          }
+        } else {
+          actionBtn = '<span style="font-size:0.78rem;color:var(--muted);">Date: ' + t.date + '</span>';
+        }
 
-      ["plus1", "plus2"].forEach(batch => {
-        const container = document.getElementById(batch === "plus1" ? "adminTestsPlus1" : "adminTestsPlus2");
-        const topicTests = DEFAULT_TESTS.filter(t => t.batch === batch && t.type === "topic");
-        const fullTests = DEFAULT_TESTS.filter(t => t.batch === batch && t.type === "full");
+        return '<div class="test-item">' +
+          '<div class="test-meta">' +
+            '<h4>' + t.title + '</h4>' +
+            '<p>' + t.syllabus + ' • Date: <strong>' + t.date + '</strong></p>' +
+            '<div style="margin-top:5px;">' + statusBadge + '</div>' +
+          '</div>' +
+          '<div>' + actionBtn + '</div>' +
+        '</div>';
+      };
 
-        container.innerHTML =
-          '<h4 style="margin:6px 0 8px;">Topic-Wise Tests (' + topicTests.length + ')</h4>' +
-          topicTests.map(renderTestCard).join("") +
-          '<h4 style="margin:14px 0 8px;">Combined Full-Syllabus Tests (' + fullTests.length + ')</h4>' +
-          fullTests.map(renderTestCard).join("");
-      });
+      document.getElementById('c11TopicList').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 11' && t.category === 'Topic-Wise').map(buildItemHtml).join('');
+      document.getElementById('c12TopicList').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 12' && t.category === 'Topic-Wise').map(buildItemHtml).join('');
+      document.getElementById('c11FullList').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 11' && t.category === 'Full-Syllabus').map(buildItemHtml).join('');
+      document.getElementById('c12FullList').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 12' && t.category === 'Full-Syllabus').map(buildItemHtml).join('');
     }
 
-    function toggleChangeAdminPw() {
-      document.getElementById("changeAdminPwBox").classList.toggle("hidden");
+    function renderSchedules(session) {
+      const locks = getTestLocks();
+      const attempts = getAttempts();
+
+      const buildRow = (t) => {
+        const isLive = locks[t.id] === true;
+        const attempted = session.role === 'student' && attempts.some(a => a.studentId === session.studentId && a.testId === t.id);
+        let statusHtml = isLive ? '<span class="badge badge-live">Live</span>' : '<span class="badge badge-locked">Locked</span>';
+        if (attempted) statusHtml = '<span class="badge badge-attempted">Attempted</span>';
+        return '<tr>' +
+          '<td style="white-space:nowrap;font-weight:600;">' + t.date + '</td>' +
+          '<td><strong>' + t.title + '</strong><br><span style="font-size:0.78rem;color:var(--muted);">' + t.syllabus + '</span></td>' +
+          '<td>' + statusHtml + '</td>' +
+        '</tr>';
+      };
+
+      document.getElementById('c11ScheduleBody').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 11').map(buildRow).join('');
+      document.getElementById('c12ScheduleBody').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 12').map(buildRow).join('');
     }
 
-    function updateAdminPassword() {
-      const val = document.getElementById("newAdminPwInput").value.trim();
-      if (val.length < 4) {
-        alert("Please enter a password with at least 4 characters.");
+    function populateLeaderboardFilter(session) {
+      const select = document.getElementById('leaderboardTestFilter');
+      const currentVal = select.value;
+      const visibleTests = session.role === 'admin'
+        ? TESTS_CATALOG
+        : TESTS_CATALOG.filter(t => t.batch === session.batch);
+
+      select.innerHTML = '<option value="ALL">Cumulative Overall Ranking</option>' +
+        visibleTests.map(t => '<option value="' + t.id + '">' + t.title + '</option>').join('');
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function computeBatchRankings(batchName, filterTestId) {
+      const students = getStudents().filter(s => normalizeBatch(s.batch) === batchName);
+      const attempts = getAttempts().filter(a => normalizeBatch(a.batch) === batchName && (filterTestId === 'ALL' || a.testId === filterTestId));
+
+      const rows = students.map(st => {
+        const stAttempts = attempts.filter(a => a.studentId === st.id);
+        const totalScore = stAttempts.reduce((sum, a) => sum + a.score, 0);
+        const totalCorrect = stAttempts.reduce((sum, a) => sum + a.correct, 0);
+        const totalAttemptedQs = stAttempts.reduce((sum, a) => sum + a.correct + a.wrong, 0);
+        const accuracy = totalAttemptedQs > 0 ? Math.round((totalCorrect / totalAttemptedQs) * 100) : 0;
+        return {
+          studentId: st.id,
+          name: st.name,
+          score: totalScore,
+          accuracy: accuracy,
+          testsCount: stAttempts.length
+        };
+      }).filter(r => r.testsCount > 0);
+
+      rows.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+      return rows;
+    }
+
+    function renderLeaderboard() {
+      const filterTestId = document.getElementById('leaderboardTestFilter').value || 'ALL';
+      const c11Rows = computeBatchRankings('Class 11', filterTestId);
+      const c12Rows = computeBatchRankings('Class 12', filterTestId);
+
+      document.getElementById('c11RankedCount').textContent = c11Rows.length + ' Ranked';
+      document.getElementById('c12RankedCount').textContent = c12Rows.length + ' Ranked';
+
+      const renderRows = (rows) => {
+        if (rows.length === 0) {
+          return '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No test attempts recorded yet for this batch.</td></tr>';
+        }
+        return rows.map((r, idx) => '<tr>' +
+          '<td><strong>#' + (idx + 1) + '</strong></td>' +
+          '<td><strong>' + r.name + '</strong><br><span style="font-size:0.76rem;color:var(--muted);">' + r.studentId + '</span></td>' +
+          '<td><strong>' + r.score + '</strong></td>' +
+          '<td>' + r.accuracy + '%</td>' +
+          '<td>' + r.testsCount + '</td>' +
+        '</tr>').join('');
+      };
+
+      document.getElementById('c11LeaderboardBody').innerHTML = renderRows(c11Rows);
+      document.getElementById('c12LeaderboardBody').innerHTML = renderRows(c12Rows);
+    }
+
+    function renderScorecards(session) {
+      const container = document.getElementById('scorecardContent');
+      const attempts = getAttempts();
+      const filtered = session.role === 'admin'
+        ? attempts
+        : attempts.filter(a => a.studentId === session.studentId && normalizeBatch(a.batch) === session.batch);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">No attempted tests yet. Complete a live test to view detailed scorecards here.</p>';
         return;
       }
-      state.adminPw = val;
-      saveState();
-      document.getElementById("newAdminPwInput").value = "";
-      document.getElementById("changeAdminPwBox").classList.add("hidden");
-      alert("Admin password updated successfully.");
+
+      container.innerHTML = filtered.slice().reverse().map(a => {
+        const badgeCls = normalizeBatch(a.batch) === 'Class 11' ? 'badge-c11' : 'badge-c12';
+        return '<div class="test-item">' +
+          '<div class="test-meta">' +
+            '<h4>' + a.testTitle + ' <span class="badge ' + badgeCls + '">' + normalizeBatch(a.batch) + '</span></h4>' +
+            '<p>Student: <strong>' + a.studentName + ' (' + a.studentId + ')</strong> • Submitted: ' + a.submittedAt + '</p>' +
+            '<p style="margin-top:4px;">Net Score: <strong>' + a.score + ' / 100</strong> • Correct: <span style="color:var(--success);font-weight:700;">' + a.correct + '</span> • Wrong: <span style="color:var(--danger);font-weight:700;">' + a.wrong + '</span> • Unattempted: ' + a.unattempted + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
     }
 
-    function addStudent() {
-      const batch = document.getElementById("newStudentBatch").value;
-      const name = document.getElementById("newStudentName").value.trim();
-      let customId = document.getElementById("newStudentId").value.trim();
-      let customPw = document.getElementById("newStudentPw").value.trim();
+    function viewAttemptDetails(testId) {
+      const btn = document.querySelector('.nav-tab[data-tab="scorecard"]');
+      switchPortalTab('scorecard', btn);
+    }
 
-      if (!name) {
-        alert("Please enter the student's full name.");
-        return;
-      }
+    /* ADMIN FUNCTIONS */
+    function showAdminAlert(msg, type) {
+      const el = document.getElementById('adminActionAlert');
+      el.textContent = msg;
+      el.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      el.classList.remove('hidden');
+    }
+
+    function handleAddStudent(e) {
+      e.preventDefault();
+      const batch = normalizeBatch(document.getElementById('newStudentBatch').value);
+      const name = document.getElementById('newStudentName').value.trim();
+      let customId = document.getElementById('newStudentId').value.trim();
+      const password = document.getElementById('newStudentPass').value.trim();
+
+      if (!name || !password) return;
+      const students = getStudents();
 
       if (!customId) {
-        const prefix = batch === "plus1" ? "PMC11-" : "PMC12-";
-        const num = 101 + state.students.filter(s => s.batch === batch).length;
+        const prefix = batch === 'Class 11' ? 'PMC11-' : 'PMC12-';
+        const num = String(students.filter(s => normalizeBatch(s.batch) === batch).length + 101);
         customId = prefix + num;
       }
-      if (state.students.some(s => s.id.toLowerCase() === customId.toLowerCase())) {
-        alert("This Student ID already exists. Please choose a unique ID.");
-        return;
-      }
-      if (!customPw) {
-        customPw = "PMC@" + Math.floor(1000 + Math.random() * 9000);
-      }
 
-      state.students.push({ id: customId, name: name, batch: batch, password: customPw });
-      saveState();
-
-      document.getElementById("newStudentName").value = "";
-      document.getElementById("newStudentId").value = "";
-      document.getElementById("newStudentPw").value = "";
-
-      const banner = document.getElementById("issuedCredentialBanner");
-      const batchText = batch === "plus1" ? "Plus One (+1 / Class 11th)" : "Plus Two (+2 / Class 12th)";
-      banner.textContent = "✅ Issued Credentials for " + name + " [" + batchText + "] — ID: " + customId + " | Password: " + customPw;
-      banner.classList.remove("hidden");
-
-      renderAdminPanel();
-    }
-
-    function removeStudent(studentId) {
-      state.students = state.students.filter(s => s.id !== studentId);
-      saveState();
-      renderAdminPanel();
-    }
-
-    function toggleSingleTestLock(testId, shouldLock) {
-      state.locks[testId] = shouldLock;
-      saveState();
-      renderAll();
-    }
-
-    function setBatchLock(batch, shouldLock) {
-      DEFAULT_TESTS.filter(t => t.batch === batch).forEach(t => {
-        state.locks[t.id] = shouldLock;
-      });
-      saveState();
-      renderAll();
-    }
-
-    function generateQuestionsForTest(testObj) {
-      const qs = [];
-      for (let i = 1; i <= 25; i++) {
-        const a = (i % 7) + 2;
-        const b = ((i * 3) % 9) + 1;
-        const ansIdx = i % 4;
-        const correctVal = a * b + i;
-        const opts = [correctVal - 2, correctVal, correctVal + 3, correctVal + 7];
-        const tmp = opts[ansIdx];
-        opts[ansIdx] = correctVal;
-        opts[1] = tmp === correctVal ? correctVal + 5 : tmp;
-
-        qs.push({
-          q: "Q" + i + ". [" + testObj.title + "] Evaluate the JEE Main PYQ-level expression for a = " + a + ", b = " + b + " (Problem #" + i + "):",
-          options: opts.map((v, idx) => String.fromCharCode(65 + idx) + ") " + v),
-          correct: ansIdx
-        });
-      }
-      return qs;
-    }
-
-    function openCbtTest(testId) {
-      const testObj = DEFAULT_TESTS.find(t => t.id === testId);
-      if (!testObj) return;
-      if (state.locks[testId]) {
-        alert("This test is currently locked by Admin.");
+      if (students.some(s => s.id.toLowerCase() === customId.toLowerCase())) {
+        showAdminAlert('Student ID "' + customId + '" already exists. Please use a unique ID.', 'error');
         return;
       }
 
-      if (currentUser && currentUser.role === "student") {
-        if (!state.openedTests[currentUser.id]) state.openedTests[currentUser.id] = {};
-        state.openedTests[currentUser.id][testId] = new Date().toISOString();
-        saveState();
-      }
+      students.push({ id: customId, name: name, batch: batch, password: password });
+      saveStudents(students);
 
-      activeCbt = {
-        test: testObj,
-        questions: generateQuestionsForTest(testObj),
-        currentIdx: 0,
-        answers: new Array(25).fill(null),
-        marked: new Array(25).fill(false),
-        secondsLeft: 3600,
-        timerId: null
+      document.getElementById('newStudentName').value = '';
+      document.getElementById('newStudentId').value = '';
+      document.getElementById('newStudentPass').value = '';
+      showAdminAlert('Issued credential for ' + name + ' (' + batch + ') — Student ID: ' + customId, 'success');
+      renderAdminStudents();
+      renderLeaderboard();
+    }
+
+    function deleteStudent(studentId) {
+      const updated = getStudents().filter(s => s.id !== studentId);
+      saveStudents(updated);
+      renderAdminStudents();
+      renderLeaderboard();
+    }
+
+    function renderAdminStudents() {
+      const students = getStudents();
+      const c11 = students.filter(s => normalizeBatch(s.batch) === 'Class 11');
+      const c12 = students.filter(s => normalizeBatch(s.batch) === 'Class 12');
+
+      document.getElementById('c11StudentCount').textContent = c11.length + ' Students';
+      document.getElementById('c12StudentCount').textContent = c12.length + ' Students';
+
+      const buildRows = (list) => {
+        if (list.length === 0) {
+          return '<tr><td colspan="4" style="text-align:center;color:var(--muted);">No students added yet.</td></tr>';
+        }
+        return list.map(s => '<tr>' +
+          '<td><strong>' + s.id + '</strong></td>' +
+          '<td>' + s.name + '</td>' +
+          '<td><code>' + s.password + '</code></td>' +
+          '<td><button class="btn btn-danger btn-sm" type="button" onclick="deleteStudent('' + s.id + '')">Remove</button></td>' +
+        '</tr>').join('');
       };
 
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("cbtView").classList.remove("hidden");
-      document.getElementById("cbtBatchBadge").textContent = testObj.batch === "plus1" ? "Plus One (+1)" : "Plus Two (+2)";
-      document.getElementById("cbtTitle").textContent = testObj.title;
+      document.getElementById('c11StudentTable').innerHTML = buildRows(c11);
+      document.getElementById('c12StudentTable').innerHTML = buildRows(c12);
+    }
 
-      activeCbt.timerId = setInterval(() => {
-        activeCbt.secondsLeft--;
-        const m = String(Math.floor(activeCbt.secondsLeft / 60)).padStart(2, "0");
-        const s = String(activeCbt.secondsLeft % 60).padStart(2, "0");
-        document.getElementById("cbtTimer").textContent = m + ":" + s;
-        if (activeCbt.secondsLeft <= 0) submitCbtTest();
-      }, 1000);
+    function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('newAdminPassInput').value.trim();
+      if (newPass.length < 6) {
+        showAdminAlert('New Admin Password must be at least 6 characters.', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, newPass);
+      document.getElementById('newAdminPassInput').value = '';
+      showAdminAlert('Admin password updated successfully.', 'success');
+    }
 
+    function toggleSingleTestLock(testId) {
+      const locks = getTestLocks();
+      locks[testId] = !locks[testId];
+      saveTestLocks(locks);
+      const session = getSession();
+      renderAdminTestControls();
+      renderTestsLists(session);
+      renderSchedules(session);
+    }
+
+    function setAllBatchTests(batchName, unlockState) {
+      const locks = getTestLocks();
+      TESTS_CATALOG.filter(t => t.batch === batchName).forEach(t => {
+        locks[t.id] = unlockState;
+      });
+      saveTestLocks(locks);
+      const session = getSession();
+      renderAdminTestControls();
+      renderTestsLists(session);
+      renderSchedules(session);
+    }
+
+    function renderAdminTestControls() {
+      const locks = getTestLocks();
+      const buildControlItem = (t) => {
+        const isLive = locks[t.id] === true;
+        return '<div class="test-item">' +
+          '<div class="test-meta">' +
+            '<h4>' + t.title + '</h4>' +
+            '<p>' + t.category + ' • ' + t.date + '</p>' +
+          '</div>' +
+          '<button class="btn ' + (isLive ? 'btn-danger' : 'btn-success') + ' btn-sm" type="button" onclick="toggleSingleTestLock('' + t.id + '')">' +
+            (isLive ? 'Lock Test' : 'Launch Test') +
+          '</button>' +
+        '</div>';
+      };
+
+      document.getElementById('adminC11TestControls').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 11').map(buildControlItem).join('');
+      document.getElementById('adminC12TestControls').innerHTML = TESTS_CATALOG.filter(t => t.batch === 'Class 12').map(buildControlItem).join('');
+    }
+
+    /* CBT EXAM ENGINE WITH STRICT BATCH VALIDATION */
+    function startCbtExam(testId) {
+      const session = getSession();
+      if (!session || session.role !== 'student') return;
+
+      const testObj = TESTS_CATALOG.find(t => t.id === testId);
+      if (!testObj) return;
+
+      if (normalizeBatch(session.batch) !== normalizeBatch(testObj.batch)) {
+        alert('Access Denied: You can only attempt tests assigned to your batch (' + session.batch + ').');
+        return;
+      }
+
+      const locks = getTestLocks();
+      if (!locks[testId]) {
+        alert('This test is currently locked by Admin.');
+        return;
+      }
+
+      const bank = testObj.batch === 'Class 11' ? C11_QUESTION_BANK : C12_QUESTION_BANK;
+      activeExamState = {
+        test: testObj,
+        questions: bank,
+        currentIndex: 0,
+        answers: new Array(bank.length).fill(null),
+        marked: new Array(bank.length).fill(false),
+        secondsLeft: 60 * 60
+      };
+
+      document.getElementById('portalSection').classList.add('hidden');
+      document.getElementById('cbtSection').classList.remove('hidden');
+      document.getElementById('cbtTestTitle').textContent = testObj.title;
       renderCbtQuestion();
+      renderCbtPalette();
+
+      if (cbtTimerInterval) clearInterval(cbtTimerInterval);
+      cbtTimerInterval = setInterval(() => {
+        if (!activeExamState) return;
+        activeExamState.secondsLeft--;
+        const m = String(Math.floor(activeExamState.secondsLeft / 60)).padStart(2, '0');
+        const s = String(activeExamState.secondsLeft % 60).padStart(2, '0');
+        document.getElementById('cbtTimer').textContent = m + ':' + s;
+        if (activeExamState.secondsLeft <= 0) {
+          submitCbtExam(true);
+        }
+      }, 1000);
     }
 
     function renderCbtQuestion() {
-      if (!activeCbt) return;
-      const idx = activeCbt.currentIdx;
-      const qObj = activeCbt.questions[idx];
-      const chosen = activeCbt.answers[idx];
+      if (!activeExamState) return;
+      const idx = activeExamState.currentIndex;
+      const item = activeExamState.questions[idx];
+      document.getElementById('cbtQuestionNumber').textContent = 'Question ' + (idx + 1) + ' of ' + activeExamState.questions.length;
+      document.getElementById('cbtQuestionText').textContent = item.q;
 
-      document.getElementById("cbtQuestionBox").innerHTML =
-        '<div style="font-weight:800; margin-bottom:12px; font-size:1rem;">' + qObj.q + '</div>' +
-        qObj.options.map((opt, oIdx) =>
-          '<div class="cbt-option ' + (chosen === oIdx ? 'selected' : '') + '" onclick="selectCbtOption(' + oIdx + ')">' + opt + '</div>'
-        ).join("");
-
-      document.getElementById("cbtPalette").innerHTML = activeCbt.questions.map((_, qIdx) => {
-        let cls = "pal-btn";
-        if (activeCbt.answers[qIdx] !== null) cls += " pal-ans";
-        else if (activeCbt.marked[qIdx]) cls += " pal-mark";
-        if (qIdx === idx) cls += " pal-curr";
-        return '<button class="' + cls + '" onclick="jumpQuestion(' + qIdx + ')">' + (qIdx + 1) + '</button>';
-      }).join("");
+      const selectedOpt = activeExamState.answers[idx];
+      const labels = ['A', 'B', 'C', 'D'];
+      document.getElementById('cbtOptionsContainer').innerHTML = item.opts.map((optText, oIdx) => {
+        const selCls = selectedOpt === oIdx ? ' selected' : '';
+        return '<button class="option-btn' + selCls + '" type="button" onclick="selectOption(' + oIdx + ')">' +
+          '<strong>(' + labels[oIdx] + ')</strong> ' + optText +
+        '</button>';
+      }).join('');
     }
 
-    function selectCbtOption(oIdx) {
-      activeCbt.answers[activeCbt.currentIdx] = oIdx;
+    function renderCbtPalette() {
+      if (!activeExamState) return;
+      document.getElementById('cbtPalette').innerHTML = activeExamState.questions.map((_, idx) => {
+        let cls = 'pal-btn';
+        if (activeExamState.answers[idx] !== null) cls += ' answered';
+        else if (activeExamState.marked[idx]) cls += ' marked';
+        if (idx === activeExamState.currentIndex) cls += ' current';
+        return '<button class="' + cls + '" type="button" onclick="jumpToQuestion(' + idx + ')">' + (idx + 1) + '</button>';
+      }).join('');
+    }
+
+    function selectOption(optIdx) {
+      if (!activeExamState) return;
+      activeExamState.answers[activeExamState.currentIndex] = optIdx;
       renderCbtQuestion();
+      renderCbtPalette();
     }
+
     function clearResponse() {
-      activeCbt.answers[activeCbt.currentIdx] = null;
+      if (!activeExamState) return;
+      activeExamState.answers[activeExamState.currentIndex] = null;
+      activeExamState.marked[activeExamState.currentIndex] = false;
       renderCbtQuestion();
+      renderCbtPalette();
     }
-    function markForReview() {
-      activeCbt.marked[activeCbt.currentIdx] = !activeCbt.marked[activeCbt.currentIdx];
-      renderCbtQuestion();
-    }
+
     function prevQuestion() {
-      if (activeCbt.currentIdx > 0) { activeCbt.currentIdx--; renderCbtQuestion(); }
+      if (!activeExamState) return;
+      if (activeExamState.currentIndex > 0) {
+        activeExamState.currentIndex--;
+        renderCbtQuestion();
+        renderCbtPalette();
+      }
     }
+
     function saveAndNext() {
-      if (activeCbt.currentIdx < 24) { activeCbt.currentIdx++; renderCbtQuestion(); }
+      if (!activeExamState) return;
+      if (activeExamState.currentIndex < activeExamState.questions.length - 1) {
+        activeExamState.currentIndex++;
+        renderCbtQuestion();
+        renderCbtPalette();
+      }
     }
-    function jumpQuestion(idx) {
-      activeCbt.currentIdx = idx;
+
+    function markForReviewAndNext() {
+      if (!activeExamState) return;
+      activeExamState.marked[activeExamState.currentIndex] = true;
+      if (activeExamState.currentIndex < activeExamState.questions.length - 1) {
+        activeExamState.currentIndex++;
+      }
       renderCbtQuestion();
+      renderCbtPalette();
     }
 
-    function exitCbtTest() {
-      if (activeCbt && activeCbt.timerId) clearInterval(activeCbt.timerId);
-      activeCbt = null;
-      document.getElementById("cbtView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      renderAll();
+    function jumpToQuestion(idx) {
+      if (!activeExamState) return;
+      activeExamState.currentIndex = idx;
+      renderCbtQuestion();
+      renderCbtPalette();
     }
 
-    function submitCbtTest() {
-      if (!activeCbt) return;
-      clearInterval(activeCbt.timerId);
-      let correct = 0, wrong = 0, unattempted = 0;
-      activeCbt.questions.forEach((q, idx) => {
-        const ans = activeCbt.answers[idx];
-        if (ans === null) unattempted++;
-        else if (ans === q.correct) correct++;
+    function exitCbtExam() {
+      if (!confirm('Exit test without submitting? Your current progress will not be saved.')) return;
+      if (cbtTimerInterval) clearInterval(cbtTimerInterval);
+      activeExamState = null;
+      renderPortal();
+    }
+
+    function submitCbtExam(autoSubmitted) {
+      if (!activeExamState) return;
+      if (!autoSubmitted && !confirm('Are you sure you want to submit this test?')) return;
+
+      if (cbtTimerInterval) clearInterval(cbtTimerInterval);
+      const session = getSession();
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      activeExamState.questions.forEach((qItem, idx) => {
+        const chosen = activeExamState.answers[idx];
+        if (chosen === null) unattempted++;
+        else if (chosen === qItem.ans) correct++;
         else wrong++;
       });
-      const score = correct * 4 - wrong;
-      const attemptedQs = correct + wrong;
-      const accuracy = attemptedQs > 0 ? Math.round((correct / attemptedQs) * 100) : 0;
 
-      if (currentUser && currentUser.role === "student") {
-        if (!state.results[currentUser.id]) state.results[currentUser.id] = {};
-        state.results[currentUser.id][activeCbt.test.id] = {
-          score, correct, wrong, unattempted, accuracy, date: new Date().toLocaleDateString()
-        };
-        saveState();
-      }
+      const score = (correct * 4) - (wrong * 1);
+      const attempts = getAttempts();
+      attempts.push({
+        studentId: session.studentId,
+        studentName: session.name,
+        batch: normalizeBatch(session.batch),
+        testId: activeExamState.test.id,
+        testTitle: activeExamState.test.title,
+        score: score,
+        correct: correct,
+        wrong: wrong,
+        unattempted: unattempted,
+        submittedAt: new Date().toLocaleString('en-IN')
+      });
+      saveAttempts(attempts);
+      activeExamState = null;
 
-      alert("Test Submitted! Score: " + score + "/100 (Correct: " + correct + ", Wrong: " + wrong + ", Unattempted: " + unattempted + ")");
-      exitCbtTest();
-      showTab("scorecardTab");
+      renderPortal();
+      const scoreBtn = document.querySelector('.nav-tab[data-tab="scorecard"]');
+      switchPortalTab('scorecard', scoreBtn);
     }
+
+    // Initialize on load
+    (function init() {
+      const session = getSession();
+      if (session) {
+        renderPortal();
+      }
+    })();
   </script>
 </body>
 </html>
